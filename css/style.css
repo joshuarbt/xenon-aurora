@@ -545,3 +545,6 @@ html:not(.degrade) .alerte__etat--degrade, html:not(.degrade) .alerte__detail--d
   .degrade .alerte__signal i:first-child { animation: none !important; }
   .degrade body::before { display: none; }
 }
+
+/* Pied de page : réseaux sous le choix de langue */
+.pied__suivre { margin-top: var(--e-3) !important; }

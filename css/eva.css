@@ -144,3 +144,9 @@
   .eva-plan__onde--2 { display: none; }
   .eva-point--eclair .eva-point__pastille, .degrade .eva-plan__trace { animation: none; }
 }
+
+.eva-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); gap: var(--e-2); margin-top: var(--e-2); }
+.eva-photos figure { margin: 0; }
+.eva-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; }
+.eva-photos figcaption { display: grid; gap: 0.1em; margin-top: 0.5em; font-size: var(--t-petit); }
+.eva-photos figcaption span { font-size: var(--t-mini); color: rgb(228 228 228 / 0.75); }

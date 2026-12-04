@@ -38,6 +38,7 @@
     $("crise-maj").textContent = `${t("crise.equipage.maj")} ${lisible(equipage.maj)}`;
     $("crise-equipage").innerHTML = equipage.membres.map((m) => `
       <li class="membre membre--${esc(m.statut)}">
+        ${m.photo ? `<img class="membre__photo" src="${esc(m.photo)}" alt="${esc(t("crise.equipage.portrait"))} ${esc(m.nom)}" width="480" height="640" loading="lazy" decoding="async">` : ""}
         <h3>${esc(m.nom)}</h3>
         <p class="membre__role">${esc(choisir(m.role))}</p>
         <dl class="membre__infos">

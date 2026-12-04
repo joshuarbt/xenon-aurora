@@ -116,3 +116,5 @@
   .piste__tete { animation: none; left: 50%; }
   .seq__bloc, .groupe, .groupe__num, .groupe__mot, .decodeur__barre::after { transition: none; }
 }
+
+.membre__photo { display: block; width: 100%; height: auto; max-width: 11rem; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; margin-bottom: var(--e-2); background: rgb(24 4 44 / 0.6); }

@@ -271,7 +271,7 @@
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "max__nav";
-  bouton.innerHTML = '<span aria-hidden="true">◎</span><span>Naviguer</span>';
+  bouton.innerHTML = '<span>Naviguer</span>';
   bouton.setAttribute("aria-haspopup", "dialog");
   document.body.append(bouton);
 

@@ -22,13 +22,10 @@
   position: fixed; z-index: 60; font-family: var(--f-texte); font-size: var(--t-mini); color: var(--blanc); cursor: pointer;
   background: rgb(24 4 44 / 0.9); border: 1px solid rgb(255 255 255 / 0.3); backdrop-filter: blur(8px); transition: background 0.25s, transform 0.25s;
 }
-.max__nav { right: 1rem; bottom: 1rem; display: flex; gap: 0.5rem; align-items: center; padding: 0.65rem 1.05rem; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em; }
-.max__nav span:first-child { font-size: 1.3em; animation: max-tourne 6s linear infinite; display: inline-block; }
-.max__fx { left: 1rem; bottom: 1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-family: var(--f-titre); }
+.max__nav { right: 1rem; bottom: 1rem; display: flex; gap: 0.5rem; align-items: center; padding: 0.65rem 1.05rem; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+.max__fx { left: 1rem; bottom: 1rem; width: 2.6rem; height: 2.6rem; border-radius: 3px; font-family: var(--f-titre); }
 .max__fx[aria-pressed="false"] { opacity: 0.6; text-decoration: line-through; }
 .max__nav:hover, .max__fx:hover, .max__nav:focus-visible, .max__fx:focus-visible { background: var(--prune); transform: scale(1.06); }
-@keyframes max-tourne { to { transform: rotate(360deg); } }
-.guide__pastille { bottom: 4.2rem; }
 
 /* Anneau 3D */
 .max__anneau {
@@ -50,12 +47,11 @@
 .max__nom { margin: 0.5rem 0 0; font-family: var(--f-titre); font-size: clamp(1.8rem, 5vw, 3.4rem); text-align: center; }
 .max__aide { margin: 0.4rem 1rem 0; font-family: var(--f-texte); font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); text-align: center; }
 .max__fleches { display: flex; gap: 0.8rem; margin-top: 1rem; }
-.max__fleches button, .max__ferme { font: inherit; font-size: 1.2rem; color: var(--blanc); background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.3); border-radius: 99px; width: 3rem; height: 3rem; cursor: pointer; }
+.max__fleches button, .max__ferme { font: inherit; font-size: 1.2rem; color: var(--blanc); background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.3); border-radius: 3px; width: 3rem; height: 3rem; cursor: pointer; }
 .max__fleches button:hover, .max__ferme:hover, .max__fleches button:focus-visible, .max__ferme:focus-visible { background: var(--rouge); }
 .max__ferme { position: absolute; top: 1rem; right: 1rem; }
 body.max--ouvert { overflow: hidden; }
 
 @media (max-width: 700px) {
-  .max__fx { bottom: 4.6rem; }
 }
-@media (prefers-reduced-motion: reduce) { .max__toile, .max__bande { display: none; } .max__nav span:first-child { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .max__toile, .max__bande { display: none; } }

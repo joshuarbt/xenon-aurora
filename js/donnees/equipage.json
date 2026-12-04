@@ -1,5 +1,5 @@
 {
-  "_lisez-moi": "Statut de l'équipage (mission EVT11-E). Pour mettre à jour : modifier ce fichier puis publier, l'affichage suit. Rôles : présentation de l'équipage de la cellule. Statuts et derniers signes : uniquement ce que disent les transmissions officielles. 'statut' : en-poste | eva | repos | non-communique. 'signe' : transmission la plus récente où le membre est mentionné (code + quand), ou null. Aucune donnée médicale ou personnelle. 'photo' : chemin du portrait (3:4) ; portraits d'illustration.",
+  "_lisez-moi": "Statut de l'équipage (mission EVT11-E). Pour mettre à jour : modifier ce fichier puis publier, l'affichage suit. Rôles : présentation de l'équipage de la cellule. Statuts et derniers signes : uniquement ce que disent les transmissions officielles. 'statut' : en-poste | eva | repos | non-communique. 'signe' : transmission la plus récente où le membre est mentionné (code + quand), ou null. Aucune donnée médicale ou personnelle. 'photo' : chemin du portrait (3:4) ; portraits d'illustration. 'devise', 'profil', 'habitude' : tirés de l'onglet « Présentation de l'équipage » du doc (parties publiables seulement ; failles et psychologie non publiées).",
   "maj": "2026-12-04T10:31",
   "membres": [
     {
@@ -15,7 +15,19 @@
         "code": "EVT-13",
         "quand": "2026-12-04T10:31"
       },
-      "photo": "assets/equipage/ripley.jpg"
+      "photo": "assets/equipage/ripley.jpg",
+      "devise": {
+        "fr": "« Explorer, comprendre, et partager. »",
+        "en": "“Explore, understand, and share.”"
+      },
+      "profil": {
+        "fr": "Forte de 20 ans d’expérience et de trois missions orbitales au sein du programme AURORA, Elena commande l’expédition de l’Odyssey IV.",
+        "en": "With 20 years of experience and three orbital missions in the AURORA programme, Elena commands the Odyssey IV expedition."
+      },
+      "habitude": {
+        "fr": "Elle tient un carnet papier relié de cuir et boit son thé noir à heure fixe.",
+        "en": "She keeps a leather-bound paper notebook and drinks her black tea at fixed hours."
+      }
     },
     {
       "id": "patel",
@@ -33,7 +45,19 @@
         "code": "EVT-13",
         "quand": "2026-12-04T10:31"
       },
-      "photo": "assets/equipage/patel.jpg"
+      "photo": "assets/equipage/patel.jpg",
+      "devise": {
+        "fr": "« Chaque planète est une réponse. »",
+        "en": "“Every planet is an answer.”"
+      },
+      "profil": {
+        "fr": "Astrophysicien de renommée mondiale, le Dr Patel dirige le pôle recherche d’AURORA, spécialisé dans l’étude des exoplanètes et des atmosphères planétaires.",
+        "en": "A world-renowned astrophysicist, Dr Patel leads AURORA’s research division, specialising in exoplanets and planetary atmospheres."
+      },
+      "habitude": {
+        "fr": "Il dessine à la main les spectres atmosphériques sur de grandes feuilles volantes.",
+        "en": "He hand-draws atmospheric spectra on large loose sheets."
+      }
     },
     {
       "id": "laurent",
@@ -51,7 +75,19 @@
         "code": "EVT-13",
         "quand": "2026-12-04T10:31"
       },
-      "photo": "assets/equipage/laurent.jpg"
+      "photo": "assets/equipage/laurent.jpg",
+      "devise": {
+        "fr": "« Aller plus loin, ensemble. »",
+        "en": "“Go further, together.”"
+      },
+      "profil": {
+        "fr": "Lieutenant et expert des sorties extravéhiculaires, Adrien est responsable de l’exploration sur le terrain et de la sécurité de l’équipage hors du vaisseau.",
+        "en": "A lieutenant and spacewalk expert, Adrien is in charge of field exploration and the crew’s safety outside the ship."
+      },
+      "habitude": {
+        "fr": "Avant chaque ouverture de sas, il tapote trois fois ses mousquetons de sécurité.",
+        "en": "Before each airlock opens, he taps his safety carabiners three times."
+      }
     },
     {
       "id": "wong",
@@ -66,7 +102,19 @@
         "code": "EVT-09",
         "quand": "2026-12-04T00:01"
       },
-      "photo": "assets/equipage/wong.jpg"
+      "photo": "assets/equipage/wong.jpg",
+      "devise": {
+        "fr": "« Toujours une solution. »",
+        "en": "“Always a solution.”"
+      },
+      "profil": {
+        "fr": "Spécialiste des systèmes complexes et des réparations d’urgence, Talia veille au bon fonctionnement de l’Odyssey IV.",
+        "en": "A specialist in complex systems and emergency repairs, Talia keeps the Odyssey IV running."
+      },
+      "habitude": {
+        "fr": "Elle garde toujours des micro-fusibles de rechange dans les poches de sa combinaison.",
+        "en": "She always keeps spare micro-fuses in her suit pockets."
+      }
     },
     {
       "id": "silva",
@@ -81,7 +129,19 @@
         "code": "EVT-12",
         "quand": "2026-12-04T05:31"
       },
-      "photo": "assets/equipage/silva.jpg"
+      "photo": "assets/equipage/silva.jpg",
+      "devise": {
+        "fr": "« Prendre soin, toujours. »",
+        "en": "“Always take care.”"
+      },
+      "profil": {
+        "fr": "Médecin spécialisée en médecine spatiale, la Dre Silva assure la santé de l’équipage à des millions de kilomètres de la Terre.",
+        "en": "A doctor specialised in space medicine, Dr Silva looks after the crew’s health millions of kilometres from Earth."
+      },
+      "habitude": {
+        "fr": "Elle cultive dans l’infirmerie un petit caisson de camomille et de menthe fraîche.",
+        "en": "She grows a small box of chamomile and fresh mint in the infirmary."
+      }
     },
     {
       "id": "davis",
@@ -93,7 +153,19 @@
       "statut": "non-communique",
       "lieu": null,
       "signe": null,
-      "photo": "assets/equipage/davis.jpg"
+      "photo": "assets/equipage/davis.jpg",
+      "devise": {
+        "fr": "« Une voix, à travers l’espace. »",
+        "en": "“A voice, across space.”"
+      },
+      "profil": {
+        "fr": "Spécialiste des télécommunications longue distance, Nathan maintient le lien entre l’Odyssey IV et la Terre.",
+        "en": "A long-distance telecommunications specialist, Nathan keeps the link between the Odyssey IV and Earth."
+      },
+      "habitude": {
+        "fr": "Il enregistre les sons du quotidien du vaisseau pour les envoyer vers la Terre.",
+        "en": "He records everyday sounds of the ship to send them to Earth."
+      }
     }
   ]
 }

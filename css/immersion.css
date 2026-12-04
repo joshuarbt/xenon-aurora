@@ -36,17 +36,7 @@
 .guide a.est-lu .guide__num::after { content: " ✓"; font-size: 0.8em; }
 @media (min-width: 1900px) { .guide { display: block; } }
 
-/* Pastille « Partie 2/6 » (petit écran) */
-.guide__pastille {
-  position: fixed; left: 50%; bottom: 0.9rem; z-index: 40; max-width: min(92vw, 30rem); transform: translate(-50%, 140%);
-  padding: 0.5rem 0.9rem; border-radius: 99px; background: rgb(24 4 44 / 0.92); border: 1px solid rgb(255 255 255 / 0.2);
-  font-family: var(--f-texte); font-size: var(--t-mini); color: var(--blanc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: transform 0.4s; pointer-events: none;
-}
-.guide__pastille.est-visible { transform: translate(-50%, 0); }
-@media (min-width: 1900px) { .guide__pastille { display: none; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .guide, .guide__pastille, .relief::after { transition: none; }
+  .guide, .relief::after { transition: none; }
   .section p.lu-ici::before { animation: none; }
 }

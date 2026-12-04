@@ -75,10 +75,7 @@
   const rail = document.createElement("nav");
   rail.className = "guide";
   rail.setAttribute("aria-label", "Dans cette page");
-  const pastille = document.createElement("div");
-  pastille.className = "guide__pastille";
-  pastille.setAttribute("aria-hidden", "true");
-  document.body.append(rail, pastille);
+  document.body.append(rail);
 
   const titreDe = (s) => {
     const h = s.querySelector(".section__titre");
@@ -113,12 +110,10 @@
         if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
         a.style.setProperty("--av", k < i ? "1" : "0");
       });
-      pastille.textContent = `${i + 1}/${sections.length} · ${titreDe(s)}`;
     }
     const a = rail.querySelector(`a[data-i="${i}"]`);
     if (a) a.style.setProperty("--av", av.toFixed(3));
     rail.classList.toggle("est-visible", scrollY > innerHeight * 0.35 && r.bottom > 0);
-    pastille.classList.toggle("est-visible", scrollY > innerHeight * 0.35);
 
     // Paragraphe en cours de lecture : le plus proche de la ligne de lecture
     let meilleur = null;

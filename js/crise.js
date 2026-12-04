@@ -39,13 +39,18 @@
     $("crise-equipage").innerHTML = equipage.membres.map((m) => `
       <li class="membre membre--${esc(m.statut)}">
         ${m.photo ? `<img class="membre__photo" src="${esc(m.photo)}" alt="${esc(t("crise.equipage.portrait"))} ${esc(m.nom)}" width="480" height="640" loading="lazy" decoding="async">` : ""}
+        <div class="membre__corps">
         <h3>${esc(m.nom)}</h3>
         <p class="membre__role">${esc(choisir(m.role))}</p>
+        ${m.devise ? `<p class="membre__devise">${esc(choisir(m.devise))}</p>` : ""}
+        ${m.profil ? `<p class="membre__profil">${esc(choisir(m.profil))}</p>` : ""}
+        ${m.habitude ? `<p class="membre__habitude"><span>${esc(t("crise.equipage.habitude"))}</span> ${esc(choisir(m.habitude))}</p>` : ""}
         <dl class="membre__infos">
           <div><dt>${esc(t("crise.equipage.statut"))}</dt><dd><span class="statut statut--${esc(m.statut)}"><span class="voyant" aria-hidden="true"></span>${esc(t("crise.statut." + m.statut))}</span></dd></div>
           ${m.lieu ? `<div><dt>${esc(t("crise.equipage.lieu"))}</dt><dd>${esc(choisir(m.lieu))}</dd></div>` : ""}
           <div><dt>${esc(t("crise.equipage.signe"))}</dt><dd class="horodatage">${m.signe ? `${esc(lisible(m.signe.quand))} · ${esc(m.signe.code)}` : esc(t("crise.equipage.aucun"))}</dd></div>
         </dl>
+        </div>
       </li>`).join("");
   }
 

@@ -124,3 +124,18 @@
 .video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #18042c; border-radius: 6px; }
 .video figcaption { display: grid; gap: 0.15em; margin-top: 0.6em; }
 .video figcaption span { font-size: var(--t-mini); color: rgb(228 228 228 / 0.75); }
+
+/* Fiches équipage (charte : Anta / Quantico, prune, bordeaux, rouge, blanc) */
+.equipage { grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: var(--e-2); }
+.membre { display: grid; grid-template-columns: 1fr; gap: var(--e-2); padding: var(--e-2); border: 1px solid rgb(255 255 255 / 0.18); border-top: 3px solid var(--rouge); border-radius: 3px; background: rgb(24 4 44 / 0.55); }
+.membre__photo { max-width: 100%; margin: 0; border-radius: 2px; }
+.membre__corps { min-width: 0; display: flex; flex-direction: column; gap: 0.55em; }
+.membre__corps .membre__role { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--t-mini); color: rgb(228 228 228 / 0.8); }
+.membre__devise { margin: 0.2em 0 0; padding-left: 0.8em; border-left: 2px solid var(--rouge); font-family: var(--f-titre); font-size: var(--t-petit); line-height: 1.35; }
+.membre__profil { margin: 0; font-size: var(--t-petit); line-height: 1.55; color: rgb(228 228 228 / 0.9); }
+.membre__habitude { margin: 0; font-size: var(--t-mini); line-height: 1.5; color: rgb(228 228 228 / 0.75); }
+.membre__habitude span { text-transform: uppercase; letter-spacing: 0.08em; color: rgb(228 228 228 / 0.9); }
+.membre__corps .membre__infos { margin-top: auto; padding-top: var(--e-1); border-top: 1px solid rgb(255 255 255 / 0.14); grid-template-columns: 1fr 1fr; }
+.statut .voyant, .voyant { border-radius: 1px; }
+@media (min-width: 560px) { .membre { grid-template-columns: 10rem 1fr; } .membre__photo { align-self: start; } }
+@media (max-width: 559px) { .membre__photo { max-width: 11rem; } .membre__corps .membre__infos { grid-template-columns: 1fr; } }

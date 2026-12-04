@@ -1,10 +1,11 @@
 /* Xenon — page Chronologie : frise des transmissions officielles de l'Odyssey IV.
-   Données : js/donnees/transmissions.js. Filtres par catégorie (un seul actif à la fois),
+   Données : js/donnees/transmissions.json, lues et relues en direct par js/direct.js
+   (une nouvelle transmission s'ajoute à la frise sans recharger la page). Filtres par catégorie (un seul actif à la fois),
    apparition douce au défilement (désactivée avec « réduire les animations »). */
 (() => {
   "use strict";
   const P = window.XenonPage;
-  const DONNEES = (window.XENON_TRANSMISSIONS || []).slice().sort((a, b) => a.quand.localeCompare(b.quand));
+  let DONNEES = [];
   const frise = document.querySelector(".frise");
   const filtres = document.querySelector(".filtres");
   const compte = document.querySelector(".filtres__compte");
@@ -33,7 +34,7 @@
 
   function rendreFrise() {
     frise.innerHTML = DONNEES.map((d, i) => `
-      <li class="frise__item cat--${d.categorie}" data-categorie="${d.categorie}" id="${d.code.toLowerCase()}" style="--i:${i % 3}">
+      <li class="frise__item cat--${d.categorie}${window.XenonDirect?.estNouvelle(d.code) ? " est-nouveau" : ""}" data-categorie="${d.categorie}" id="${d.code.toLowerCase()}" style="--i:${i % 3}">
         <span class="frise__point" aria-hidden="true"></span>
         <article class="panneau frise__carte" aria-labelledby="titre-${d.code}">
           <p class="frise__meta">
@@ -73,5 +74,17 @@
     appliquerFiltre(true);
   });
 
-  P.surLangue(() => { rendreFiltres(); rendreFrise(); });
+  let pret = false;
+  P.surLangue(() => { if (pret) { rendreFiltres(); rendreFrise(); } });
+  // js/direct.js est chargé après ce script : on s'abonne une fois toute la page prête
+  document.addEventListener("DOMContentLoaded", () => {
+    window.XenonDirect?.surMaj((liste) => {
+      const premier = !pret;
+      DONNEES = liste;
+      pret = true;
+      rendreFiltres(); rendreFrise();
+      // Arrivée à partir d'un lien du fil (#evt-10) : on recale sur la carte
+      if (premier && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+  });
 })();

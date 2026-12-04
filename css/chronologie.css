@@ -38,3 +38,7 @@
 @media (prefers-reduced-motion: reduce) {
   .frise--anime .frise__item { opacity: 1 !important; transform: none !important; transition: none; }
 }
+
+/* Transmission arrivée depuis la dernière visite (js/direct.js) */
+.frise__item.est-nouveau .frise__carte { border-color: rgb(255 255 255 / 0.55); }
+.frise__item.est-nouveau .frise__point { background: var(--rouge); }

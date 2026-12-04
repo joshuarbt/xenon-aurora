@@ -14,7 +14,6 @@ window.XENON_TRANSMISSIONS = [
       fr: "Premier survol à basse altitude de la zone Alpha. Les premières images arrivent : la vallée d’Aurelia apparaît immense, avec des formations rocheuses stratifiées.",
       en: "First low-altitude flyover of zone Alpha. The first images come in: the Aurelia valley looks immense, with layered rock formations.",
     },
-    lien: { href: "galerie", cle: "nav.galerie" },
   },
   {
     code: "EVT-02", quand: "2026-12-03T11:01", categorie: "information",

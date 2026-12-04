@@ -50,7 +50,7 @@
     $('[data-veille="majs"]').innerHTML = majs.length
       ? majs.map((m) => `
         <li class="maj">
-          <p class="maj__meta"><span class="horodatage">${temps(m.date)}</span>${pub ? `<span class="etiquette etiquette--discret">${echapper(m.ref)}</span>` : ""}</p>
+          <p class="maj__meta"><span class="horodatage">${temps(m.date)}</span>${pub ? `<span class="etiquette etiquette--discret">${echapper(m.ref)}</span>` : ""}${m === majs[0] && recente(m.date) ? `<span class="maj__nouveau">${echapper(P.t("actu.alerte.nouveau"))}</span>` : ""}</p>
           <p class="maj__titre">${echapper(P.choisir(m.texte.titre))}</p>
           <p class="maj__texte">${echapper(P.choisir(m.texte.texte))}</p>
         </li>`).join("")
@@ -58,6 +58,31 @@
     const note = $('[data-veille="note"]');
     note.textContent = pub ? P.t("actu.alerte.majsVide") : P.t("actu.alerte.noteConfidentiel");
     $('[data-veille="lien"]').hidden = !pub;
+    animerMajs();
+  }
+
+  // « Nouveau » : la dernière mise à jour a moins de 24 h (heure de Paris, UTC+1 en hiver)
+  function recente(iso) {
+    const t = Date.parse(iso + ":00+01:00");
+    return Date.now() - t < 864e5 && Date.now() >= t;
+  }
+
+  // Les mises à jour arrivent une par une quand la frise entre à l'écran (une seule fois par visite)
+  let anime = false;
+  function animerMajs() {
+    const { gsap, ScrollTrigger } = window;
+    if (anime || P.reduit || !gsap || !ScrollTrigger) return;
+    anime = true;
+    gsap.registerPlugin(ScrollTrigger);
+    const liste = $('[data-veille="majs"]');
+    const items = [...liste.children];
+    gsap.set(items, { autoAlpha: 0, x: -24 });
+    gsap.to(items, {
+      autoAlpha: 1, x: 0, duration: 0.9, ease: "expo.out", stagger: 0.14,
+      scrollTrigger: { trigger: liste, start: "top 88%", once: true },
+    });
+    // Filet de sécurité : jamais de mise à jour cachée si le déclencheur est manqué
+    setTimeout(() => { if (liste.getBoundingClientRect().top < innerHeight) gsap.to(items, { autoAlpha: 1, x: 0, duration: 0.6, overwrite: true }); }, 3000);
   }
 
   function rendreJournal() {

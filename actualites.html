@@ -26,6 +26,7 @@
   <!-- Bandeau d'alerte : statut des communications (mission EVT04-C, transmission EVT-04) -->
   <div class="alerte" role="region" aria-label="Statut des communications" data-i18n-aria="com.aria">
     <span class="alerte__signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="icone-alerte" aria-hidden="true"></span>
     <p class="alerte__texte">
       <strong class="alerte__etat alerte__etat--degrade" data-i18n="com.degrade">Communications dégradées</strong>
       <strong class="alerte__etat alerte__etat--normal" data-i18n="com.normal">Communications nominales</strong>
@@ -94,6 +95,7 @@
     <section class="section alerte-signal" id="alerte" aria-labelledby="titre-alerte">
       <div class="section__tete">
         <div>
+          <p class="repere-alerte"><span class="icone-alerte" aria-hidden="true"></span><span data-i18n="actu.alerte.repere">Alerte</span></p>
           <h2 class="section__titre" id="titre-alerte" data-i18n="actu.alerte.titre">Dernière alerte</h2>
           <p class="section__intro" data-i18n="actu.alerte.intro">Le système de veille du Centre de Contrôle signale toute activité anormale détectée autour de la mission.</p>
         </div>
@@ -106,7 +108,7 @@
           </div>
           <div class="veille__statut">
             <p class="veille__etiquettes">
-              <span class="etiquette etiquette--rouge"><span class="voyant voyant--pulse" aria-hidden="true"></span><span data-i18n="actu.alerte.signal">Signal anormal</span></span>
+              <span class="etiquette etiquette--rouge"><span class="icone-alerte" aria-hidden="true"></span><span data-i18n="actu.alerte.signal">Signal anormal</span></span>
               <span class="etiquette veille__etat" data-veille="etat"></span>
             </p>
             <p class="veille__titre" data-veille="statut"></p>

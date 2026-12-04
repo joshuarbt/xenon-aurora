@@ -1,7 +1,7 @@
 /* Xenon — page Actualités : veille « signal anormal » (EVT06-C) et journal de bord technique (EVT02-B). */
 
 /* ---------- Dernière alerte ---------- */
-.veille { display: grid; gap: var(--e-3); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+.veille { display: grid; gap: var(--e-4, 3rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .veille__haut { display: flex; gap: var(--e-3); align-items: center; grid-column: 1 / -1; }
 .veille__statut { min-width: 0; }
 .veille__etiquettes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
@@ -10,9 +10,15 @@
   font-size: clamp(1.6rem, calc(var(--u) * 48), 3.5rem);
 }
 .veille .horodatage { margin: 0.4em 0 0; }
-.veille__donnees { align-self: start; }
-.veille__donnees .donnee dd { font-size: clamp(1.1rem, calc(var(--u) * 26), 1.8rem); line-height: 1.2; text-wrap: balance; }
-.veille__majs h3 { margin-bottom: var(--e-2); }
+/* Fiche du signal : une ligne par donnée, intitulé à gauche, valeur à droite, sur toute la largeur */
+.veille__donnees { display: block; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.veille__donnees .donnee {
+  display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: var(--e-2); align-items: baseline;
+  padding: 1.1rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+.veille__donnees .donnee dt { color: rgb(228 228 228 / 0.65); }
+.veille__donnees .donnee dd { margin: 0; font-size: clamp(1.1rem, calc(var(--u) * 26), 1.8rem); line-height: 1.2; text-wrap: balance; }
+.veille__majs h3 { margin-bottom: var(--e-3); }
 .veille__lien { margin: var(--e-2) 0 0; }
 
 /* Indicateur visuel : ondes qui partent du point d'émission */
@@ -44,14 +50,22 @@
 .caviarde { display: inline-block; }
 .caviarde > [aria-hidden] { display: inline-block; color: transparent; background: rgb(228 228 228 / 0.3); border-radius: 3px; line-height: 1; user-select: none; }
 
-/* Mises à jour horodatées */
-.majs { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgb(255 255 255 / 0.2); }
-.maj { position: relative; padding: 0 0 var(--e-2) var(--e-3); }
+/* Mises à jour horodatées : frise verticale, points bien lisibles (rouge cerclé de blanc pour la plus récente) */
+.majs { list-style: none; margin: 0; padding: 0; border-left: 2px solid rgb(255 255 255 / 0.2); margin-left: 7px; }
+.maj { position: relative; padding: 0 0 var(--e-3) var(--e-3); }
+.maj:last-child { padding-bottom: 0; }
 .maj::before {
-  content: ""; position: absolute; left: -5px; top: 0.35em; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--blanc); box-shadow: 0 0 0 4px rgb(24 4 44 / 0.8);
+  content: ""; position: absolute; left: -9px; top: 0.25em; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
+  background: rgb(24 4 44); border: 2px solid var(--blanc);
 }
-.maj:first-child::before { background: var(--rouge); box-shadow: 0 0 0 4px rgb(179 21 21 / 0.3); }
+.maj:first-child::before { background: var(--rouge-vif, #ff3b4f); border: 3px solid var(--blanc); }
+/* Onde qui part du point le plus récent */
+.maj:first-child::after {
+  content: ""; position: absolute; left: -9px; top: 0.25em; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid #ff5a6e; animation: maj-onde 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; pointer-events: none;
+}
+@keyframes maj-onde { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+.maj__nouveau { color: #ff8a98; font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.1em; text-transform: uppercase; }
 .maj p { margin: 0; }
 .maj__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; }
 .maj__titre { font-family: var(--f-titre); font-size: clamp(1.05rem, calc(var(--u) * 21), 1.4rem); margin-top: 0.35em !important; }
@@ -104,6 +118,7 @@
 }
 @media (max-width: 760px) {
   .veille__haut { align-items: flex-start; }
+  .veille__donnees .donnee { grid-template-columns: 1fr; gap: 0.35rem; }
   /* Le tableau devient une pile de cartes ; chaque cellule rappelle son intitulé */
   .journal { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
   .journal__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -127,3 +142,5 @@
   .veille__radar span:nth-child(2) { transform: scale(0.72); }
   .veille__radar span:nth-child(3) { transform: scale(1); opacity: 0.3; }
 }
+
+@media (prefers-reduced-motion: reduce) { .maj:first-child::after { animation: none; opacity: 0; } }

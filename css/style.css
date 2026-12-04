@@ -593,3 +593,22 @@ html.arrivee.partir::before { transform: translateY(-101%); transition: transfor
   .suite__titre { font-size: min(clamp(2.6rem, calc(var(--u) * 120), 9.5rem), 10.5vw); overflow-wrap: normal; }
   .suite__lien--accueil .suite__titre { font-size: min(clamp(2.2rem, calc(var(--u) * 96), 7.5rem), 10vw); }
 }
+
+/* ---------- Icône d'alerte (réservée aux alertes : le rouge seul ne suffit pas, il est déjà dans la DA) ---------- */
+.icone-alerte {
+  display: inline-block; flex: none; width: 1.1em; height: 1.1em; vertical-align: -0.15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3 2.5 20h19z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Ccircle cx='12' cy='17.3' r='.6' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3 2.5 20h19z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Ccircle cx='12' cy='17.3' r='.6' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Bandeau : en tempête, l'icône d'alerte remplace les barres de signal */
+.alerte .icone-alerte { width: 15px; height: 15px; }
+html:not(.degrade) .alerte .icone-alerte, .degrade .alerte__signal { display: none; }
+/* Repère d'alerte au-dessus d'un titre de section */
+.repere-alerte {
+  display: inline-flex; align-items: center; gap: 0.5em; margin: 0 0 var(--e-1);
+  font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.12em; text-transform: uppercase; color: #ff6b7d;
+}
+.repere-alerte .icone-alerte { width: 1.6em; height: 1.6em; }
+/* Définition d'un mot pour le grand public */
+.definition { margin: var(--e-2) 0 0; padding-left: var(--e-2); border-left: 2px solid rgb(255 255 255 / 0.35); max-width: 44ch; line-height: 1.45; color: rgb(228 228 228 / 0.85); }
+.definition dfn { display: block; font-style: normal; font-family: var(--f-titre); color: var(--blanc); margin-bottom: 0.2em; }

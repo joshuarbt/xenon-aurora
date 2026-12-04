@@ -612,3 +612,9 @@ html:not(.degrade) .alerte .icone-alerte, .degrade .alerte__signal { display: no
 /* Définition d'un mot pour le grand public */
 .definition { margin: var(--e-2) 0 0; padding-left: var(--e-2); border-left: 2px solid rgb(255 255 255 / 0.35); max-width: 44ch; line-height: 1.45; color: rgb(228 228 228 / 0.85); }
 .definition dfn { display: block; font-style: normal; font-family: var(--f-titre); color: var(--blanc); margin-bottom: 0.2em; }
+
+/* Lien « Centre de crise » dans le bandeau d'alerte (mission EVT11-D : accès prioritaire depuis l'accueil) */
+.alerte__lien { flex: none; padding: 0 4px; color: inherit; font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.alerte__lien::after { content: " →"; }
+.alerte__lien:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 860px) { .alerte__lien { display: none; } }

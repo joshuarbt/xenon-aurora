@@ -55,7 +55,7 @@
 
   /* ---------- Mise en scène des pages intérieures ---------- */
   const page = document.querySelector("main.page");
-  if (!page || reduit || !gsap || !ScrollTrigger || !SplitText) return;
+  if (!page || reduit || page.classList.contains("sans-effets") || !gsap || !ScrollTrigger || !SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
   racine.classList.add("js-effets");
 

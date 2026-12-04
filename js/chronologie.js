@@ -11,7 +11,7 @@
   const compte = document.querySelector(".filtres__compte");
   if (!P || !frise || !filtres) return;
 
-  const CATEGORIES = ["decouverte", "information", "emotion", "alerte", "respiration", "mystere"];
+  const CATEGORIES = ["decouverte", "information", "emotion", "alerte", "respiration", "mystere", "conclusion"];
   let filtre = "toutes";
   const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

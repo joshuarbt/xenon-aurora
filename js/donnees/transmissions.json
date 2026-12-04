@@ -21,7 +21,7 @@
       "en": "Minor technical incident"
     },
     "resume": {
-      "fr": "Défaillance d’un capteur thermique du module 3. Capteur redondant, impact négligeable sur la mission ; réparation estimée à 4 h.",
+      "fr": "Défaillance d’un capteur thermique du module 3. Capteur redondant, impact négligeable sur la mission ; réparation estimée à 4 h.",
       "en": "Failure of a thermal sensor in module 3. Redundant sensor, negligible impact on the mission; repair estimated at 4 hours."
     },
     "lien": {
@@ -51,7 +51,7 @@
       "en": "Solar storm"
     },
     "resume": {
-      "fr": "Tempête solaire de classe M4 : débit des communications réduit à 10 %, pour une durée estimée de 6 à 8 h. Protocole COM-DEGRAD activé.",
+      "fr": "Tempête solaire de classe M4 : débit des communications réduit à 10 %, pour une durée estimée de 6 à 8 h. Protocole COM-DEGRAD activé.",
       "en": "Class M4 solar storm: communication bandwidth down to 10%, for an estimated 6 to 8 hours. COM-DEGRAD protocol activated."
     },
     "lien": {
@@ -82,7 +82,7 @@
     },
     "resume": {
       "fr": "Détection automatique d’un signal électromagnétique anormal venant du secteur 7 de la vallée d’Aurelia : 3 min 42 s, fréquence non répertoriée.",
-      "en": "Automatic detection of an anomalous electromagnetic signal from sector 7 of the Aurelia valley: 3 min 42 s, unlisted frequency."
+      "en": "Automatic detection of an anomalous electromagnetic signal from sector 7 of the Aurelia valley: 3 min 42 s, unlisted frequency."
     },
     "lien": {
       "href": "actualites#alerte",
@@ -116,7 +116,7 @@
     },
     "resume": {
       "fr": "Laurent et Wong approchent du secteur 7 et repèrent une formation cristalline translucide d’environ 3 m, qui pulse faiblement et régulièrement.",
-      "en": "Laurent and Wong approach sector 7 and spot a translucent crystalline formation about 3 m tall, pulsing faintly and regularly."
+      "en": "Laurent and Wong approach sector 7 and spot a translucent crystalline formation about 3 m tall, pulsing faintly and regularly."
     },
     "lien": {
       "href": "eva",
@@ -133,7 +133,7 @@
     },
     "resume": {
       "fr": "Structure cristalline bioluminescente de 3,2 m, au cycle lumineux de 47 s : c’est elle qui émettait le signal. Le protocole NOVA encadre désormais la communication.",
-      "en": "A 3.2 m bioluminescent crystalline structure with a 47-second light cycle: it was the source of the signal. The NOVA protocol now governs all communication."
+      "en": "A 3.2 m bioluminescent crystalline structure with a 47-second light cycle: it was the source of the signal. The NOVA protocol now governs all communication."
     },
     "lien": {
       "href": "decouverte",
@@ -155,6 +155,70 @@
     "lien": {
       "href": "pedagogie#verification",
       "cle": "nav.verif"
+    }
+  },
+  {
+    "code": "EVT-11",
+    "quand": "2026-12-04T03:31",
+    "categorie": "alerte",
+    "titre": {
+      "fr": "Crise médiatique, des proches sollicités",
+      "en": "Media storm, relatives under pressure"
+    },
+    "resume": {
+      "fr": "La rumeur est reprise par quatre chaînes de télévision nationales. Une vidéo truquée circule et les appels au standard du CCA augmentent de 2000 %. Une réponse coordonnée sur tous les canaux est nécessaire.",
+      "en": "The rumour is picked up by four national TV channels. A faked video is circulating and calls to the CCA switchboard are up 2000%. A coordinated response on every channel is needed."
+    },
+    "lien": {
+      "href": "centre-de-crise",
+      "cle": "nav.crise"
+    }
+  },
+  {
+    "code": "EVT-12",
+    "quand": "2026-12-04T05:31",
+    "categorie": "respiration",
+    "titre": {
+      "fr": "Accalmie : la crise retombe",
+      "en": "A lull: the crisis eases"
+    },
+    "resume": {
+      "fr": "Les proches de l’équipage sont rassurés. Le Dr Silva remercie le CCA pour sa réactivité et appelle à rester vigilant.",
+      "en": "The crew’s relatives have been reassured. Dr Silva thanks the CCA for its quick response and asks everyone to stay vigilant."
+    },
+    "lien": {
+      "href": "tableau-de-bord",
+      "cle": "nav.bord"
+    }
+  },
+  {
+    "code": "EVT-13",
+    "quand": "2026-12-04T10:31",
+    "categorie": "mystere",
+    "titre": {
+      "fr": "Le signal revient, plus rapide",
+      "en": "The signal returns, faster"
+    },
+    "resume": {
+      "fr": "La structure du secteur 7 change de cycle : de 47 s à 4,7 s. Le champ électromagnétique est décuplé et le signal contient une séquence structurée qui se répète. La commandante Ripley demande aux cellules de répondre.",
+      "en": "The sector 7 structure changes its cycle, from 47 s to 4.7 s. The electromagnetic field has increased tenfold and the signal contains a structured, repeating sequence. Commander Ripley asks every cell to reply."
+    },
+    "lien": {
+      "href": "decodeur",
+      "cle": "nav.message"
+    }
+  },
+  {
+    "code": "EVT-14",
+    "quand": "2026-12-04T14:01",
+    "categorie": "conclusion",
+    "titre": {
+      "fr": "Message final de l’équipage",
+      "en": "The crew’s final message"
+    },
+    "resume": {
+      "fr": "L’équipage de l’Odyssey IV remercie les cellules de communication d’avoir raconté la mission et défendu les faits. Fin de mission.",
+      "en": "The Odyssey IV crew thanks the communication cells for telling the mission’s story and standing up for the facts. End of mission."
     }
   }
 ]

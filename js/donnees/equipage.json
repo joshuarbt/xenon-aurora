@@ -1,0 +1,54 @@
+{
+  "_lisez-moi": "Statut de l'équipage (mission EVT11-E). Pour mettre à jour : modifier ce fichier puis publier, l'affichage suit. Rôles : présentation de l'équipage de la cellule. Statuts et derniers signes : uniquement ce que disent les transmissions officielles. 'statut' : en-poste | eva | repos | non-communique. 'signe' : transmission la plus récente où le membre est mentionné (code + quand), ou null. Aucune donnée médicale ou personnelle.",
+  "maj": "2026-12-04T10:31",
+  "membres": [
+    {
+      "id": "ripley",
+      "nom": "Elena Ripley",
+      "role": { "fr": "Commandante de mission", "en": "Mission commander" },
+      "statut": "en-poste",
+      "lieu": null,
+      "signe": { "code": "EVT-13", "quand": "2026-12-04T10:31" }
+    },
+    {
+      "id": "patel",
+      "nom": "Siddharth Patel",
+      "role": { "fr": "Chef scientifique", "en": "Chief scientist" },
+      "statut": "en-poste",
+      "lieu": { "fr": "Module scientifique", "en": "Science module" },
+      "signe": { "code": "EVT-13", "quand": "2026-12-04T10:31" }
+    },
+    {
+      "id": "laurent",
+      "nom": "Adrien Laurent",
+      "role": { "fr": "Pilote EVA", "en": "EVA pilot" },
+      "statut": "en-poste",
+      "lieu": { "fr": "Module scientifique", "en": "Science module" },
+      "signe": { "code": "EVT-13", "quand": "2026-12-04T10:31" }
+    },
+    {
+      "id": "wong",
+      "nom": "Talia Wong",
+      "role": { "fr": "Ingénieure de bord", "en": "Flight engineer" },
+      "statut": "non-communique",
+      "lieu": null,
+      "signe": { "code": "EVT-09", "quand": "2026-12-04T00:01" }
+    },
+    {
+      "id": "silva",
+      "nom": "Élodie Silva",
+      "role": { "fr": "Médecin de bord", "en": "Flight doctor" },
+      "statut": "non-communique",
+      "lieu": null,
+      "signe": { "code": "EVT-12", "quand": "2026-12-04T05:31" }
+    },
+    {
+      "id": "davis",
+      "nom": "Nathan Davis",
+      "role": { "fr": "Officier communications", "en": "Communications officer" },
+      "statut": "non-communique",
+      "lieu": null,
+      "signe": null
+    }
+  ]
+}

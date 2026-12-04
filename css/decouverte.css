@@ -1,0 +1,115 @@
+/* Xenon — page « La découverte » (missions EVT09-D et EVT09-F).
+   Mise en scène « monumentale » : grand titre, illustration de la structure qui s'illumine
+   au rythme réel du cycle de 47 s (variable --eclat posée par js/decouverte.js). */
+
+.page--decouverte { --eclat: 0.35; }
+
+/* ---------- Ouverture ---------- */
+.deco-tete {
+  max-width: none; display: grid; align-items: center; gap: var(--e-4);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  min-height: calc(100svh - var(--haut-entete) - var(--e-4));
+}
+.deco-tete__titre { font-size: clamp(2.6rem, calc(var(--u) * 112), 9.5rem); text-transform: uppercase; letter-spacing: 0.01em; }
+.deco-tete__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); margin: var(--e-3) 0 0; }
+
+.deco-illus { margin: 0; display: grid; justify-items: center; gap: var(--e-1); color: var(--blanc); }
+.cristal { width: min(100%, 30rem); height: auto; overflow: visible; }
+.cristal__halo { opacity: calc(0.15 + var(--eclat) * 0.85); transform-origin: 200px 300px; transform: scale(calc(0.85 + var(--eclat) * 0.2)); }
+.cristal__eclats { filter: drop-shadow(0 0 calc(4px + var(--eclat) * 22px) rgb(255 200 230 / calc(0.25 + var(--eclat) * 0.6))); }
+.cristal__cote { font-family: var(--f-titre); font-size: 18px; }
+.deco-illus figcaption { max-width: 32ch; text-align: center; font-size: var(--t-mini); line-height: 1.45; color: rgb(228 228 228 / 0.7); }
+
+/* ---------- Données officielles ---------- */
+.deco-donnees { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); row-gap: var(--e-3); }
+.deco-donnees .donnee dd { font-size: clamp(1.35rem, calc(var(--u) * 36), 2.6rem); }
+.deco-donnees + .source { margin-top: var(--e-3); }
+
+/* ---------- Chronologie ---------- */
+.deco-chrono { list-style: none; margin: 0; padding: 0; position: relative; }
+.deco-chrono::before {
+  content: ""; position: absolute; left: calc(11rem + var(--e-3) / 2); top: 0.4em; bottom: 0.4em; width: 1px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.5), var(--rouge));
+}
+.deco-chrono__etape { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--e-3); padding-bottom: var(--e-4); position: relative; }
+.deco-chrono__etape:last-child { padding-bottom: 0; }
+.deco-chrono__etape::before {
+  content: ""; position: absolute; left: calc(11rem + var(--e-3) / 2 - 6px); top: 0.35em;
+  width: 11px; height: 11px; border-radius: 50%; background: var(--nuit); border: 2px solid var(--blanc);
+}
+.deco-chrono__etape:last-child::before { background: var(--rouge); border-color: var(--rouge); box-shadow: 0 0 0 6px rgb(179 21 21 / 0.25); }
+.deco-chrono__quand { margin: 0; display: grid; gap: 0.3em; text-align: right; }
+.deco-chrono__quand time { font-size: var(--t-petit); color: var(--blanc); }
+.deco-chrono__ref { opacity: 0.7; }
+.deco-chrono__corps { padding-left: var(--e-2); max-width: 60ch; }
+.deco-chrono__corps h3 { font-family: var(--f-titre); font-weight: 400; font-size: clamp(1.15rem, calc(var(--u) * 28), 2rem); line-height: 1.2; margin: 0; }
+.deco-chrono__corps p { margin: var(--e-1) 0 0; line-height: var(--i-texte); }
+
+/* ---------- Visualiseur du signal ---------- */
+.signal__donnees { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); row-gap: var(--e-3); }
+.signal__texte { font-size: clamp(1.2rem, calc(var(--u) * 30), 2.2rem) !important; }
+.donnee dd.signal__aide { margin-top: 0.4em; font-family: var(--f-texte); font-size: var(--t-mini); line-height: 1.4; color: rgb(228 228 228 / 0.7); }
+.signal__trace { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-3); align-items: center; margin-top: var(--e-3); }
+.signal__cristal { width: clamp(56px, calc(var(--u) * 96), 120px); aspect-ratio: 1; display: grid; place-items: center; }
+.signal__cristal span {
+  width: 42%; height: 86%; clip-path: polygon(50% 0, 100% 22%, 86% 100%, 14% 100%, 0 22%);
+  background: linear-gradient(to bottom, #fff, #f3d6ff 50%, rgb(179 21 21 / 0.6));
+  opacity: calc(0.35 + var(--eclat) * 0.65);
+  filter: drop-shadow(0 0 calc(var(--eclat) * 18px) rgb(255 190 225 / 0.9));
+}
+.signal__zone { position: relative; }
+.signal__canvas {
+  display: block; width: 100%; height: clamp(180px, calc(var(--u) * 260), 320px);
+  border-radius: 12px; background: rgb(10 2 20 / 0.45); border: 1px solid rgb(255 255 255 / 0.1);
+  cursor: crosshair; touch-action: pan-y;
+}
+.signal__bulle {
+  position: absolute; top: 8px; transform: translateX(-50%); margin: 0; padding: 0.35em 0.7em; border-radius: 8px;
+  font-family: var(--f-titre); font-size: var(--t-mini); white-space: nowrap; pointer-events: none;
+  background: var(--blanc); color: var(--nuit);
+}
+.signal__commandes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); margin-top: var(--e-3); }
+.signal__vitesses { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+.signal__libelle { font-size: var(--t-mini); color: rgb(228 228 228 / 0.75); margin-right: 0.4em; }
+.signal__vitesses .bouton { min-width: 3.6em; padding: 0 0.9em; }
+.signal__note-degrade { display: none; }
+.degrade .signal__note-degrade { display: block; }
+
+/* ---------- Mises à jour ---------- */
+.deco-maj { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); }
+.deco-maj__item { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--e-3); align-items: start; }
+.deco-maj__item h3 { margin: 0; font-family: var(--f-titre); font-weight: 400; font-size: var(--t-texte); line-height: 1.25; }
+.deco-maj__item p { margin: 0.4em 0 0; line-height: var(--i-texte); }
+.deco-maj__item .source { margin-top: 0.6em; }
+
+/* ---------- FAQ ---------- */
+.deco-faq { display: grid; gap: var(--e-1); max-width: 62rem; }
+.deco-faq__item { border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+.deco-faq__item summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--e-2);
+  padding: var(--e-2) 0; min-height: 44px; font-family: var(--f-titre); font-size: clamp(1.05rem, calc(var(--u) * 24), 1.6rem); line-height: 1.25;
+}
+.deco-faq__item summary::-webkit-details-marker { display: none; }
+.deco-faq__item summary::after { content: "+"; flex: none; font-size: 1.3em; line-height: 1; transition: transform 0.3s var(--ease-sortie); }
+.deco-faq__item[open] summary::after { transform: rotate(45deg); }
+.deco-faq__item summary:hover { color: #fff; }
+.deco-faq__item p { margin: 0 0 var(--e-2); max-width: 62ch; line-height: var(--i-texte); }
+.deco-faq__item .source { display: block; margin-top: 0.5em; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .deco-tete { grid-template-columns: 1fr; min-height: 0; gap: var(--e-3); }
+  .cristal { width: min(62%, 14rem); }
+  .deco-chrono::before { left: 5px; }
+  .deco-chrono__etape { grid-template-columns: 1fr; gap: var(--e-1); padding-left: var(--e-3); }
+  .deco-chrono__etape::before { left: 0; }
+  .deco-chrono__quand { text-align: left; grid-auto-flow: column; justify-content: start; gap: 0.8em; }
+  .deco-chrono__corps { padding-left: 0; }
+  .signal__trace { grid-template-columns: 1fr; }
+  .signal__cristal { display: none; }
+  .signal__commandes { align-items: flex-start; flex-direction: column; }
+  .deco-maj__item { grid-template-columns: 1fr; gap: 0.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deco-faq__item summary::after { transition: none; }
+}

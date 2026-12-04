@@ -1,0 +1,123 @@
+/* Xenon — styles communs des pages intérieures (Chronologie, Actualités, EVA, Découverte, Galerie, Pédagogie).
+   S'appuie sur les variables de style.css : --rouge #b31515, --nuit #18042c, --bordeaux, --blanc, --gris,
+   --f-titre (Anta), --f-texte (Quantico), --t-* (tailles), --e-* (espacements), --marge, --haut-entete. */
+
+/* ---------- Mise en page ---------- */
+.page {
+  position: relative; z-index: 2;
+  width: min(100%, 1440px); margin-inline: auto;
+  padding: calc(var(--haut-entete) + var(--e-4)) var(--marge) var(--e-5);
+}
+.page__tete { max-width: 62rem; margin-bottom: var(--e-5); }
+.page__surtitre {
+  display: inline-flex; align-items: center; gap: 0.6em; margin: 0 0 var(--e-2);
+  font-family: var(--f-titre); font-size: var(--t-petit); letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgb(228 228 228 / 0.75);
+}
+.page__surtitre::before { content: ""; width: 2.2em; height: 1px; background: currentColor; }
+.page__titre {
+  font-family: var(--f-titre); font-weight: 400; margin: 0;
+  font-size: clamp(2.4rem, calc(var(--u) * 96), 8rem); line-height: var(--i-titre); text-wrap: balance;
+}
+.page__chapo { margin: var(--e-3) 0 0; max-width: 46ch; font-size: var(--t-texte); line-height: var(--i-texte); text-wrap: pretty; }
+
+.section { margin-top: var(--e-5); scroll-margin-top: calc(var(--haut-entete) + var(--e-2)); }
+.section:first-of-type { margin-top: 0; }
+.section__tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-2); margin-bottom: var(--e-3); }
+.section__titre { font-family: var(--f-titre); font-weight: 400; font-size: var(--t-sous); line-height: 1.15; margin: 0; }
+.section__intro { margin: var(--e-1) 0 0; max-width: 52ch; color: rgb(228 228 228 / 0.8); line-height: var(--i-texte); }
+
+.grille { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.grille--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+
+/* ---------- Panneau « verre » (cartes, encadrés) ---------- */
+.panneau {
+  position: relative; border-radius: 18px; padding: var(--e-3);
+  background: rgb(24 4 44 / 0.28);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.panneau > :first-child { margin-top: 0; }
+.panneau > :last-child { margin-bottom: 0; }
+.panneau h3 { font-family: var(--f-titre); font-weight: 400; font-size: clamp(1.15rem, calc(var(--u) * 26), 1.9rem); line-height: 1.2; margin: 0 0 var(--e-1); }
+.panneau p { line-height: var(--i-texte); margin: var(--e-1) 0 0; }
+.panneau--accent { border-color: rgb(179 21 21 / 0.6); }
+
+/* ---------- Étiquettes (statut, gravité, verdict) ---------- */
+.etiquette {
+  display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.75em; border-radius: 999px;
+  font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.1;
+  border: 1px solid rgb(255 255 255 / 0.35); color: var(--blanc); background: rgb(255 255 255 / 0.06);
+  white-space: nowrap;
+}
+.etiquette--rouge { background: var(--rouge); border-color: var(--rouge); }
+.etiquette--plein { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+.etiquette--discret { border-color: rgb(255 255 255 / 0.2); color: rgb(228 228 228 / 0.8); }
+.voyant { width: 0.55em; height: 0.55em; border-radius: 50%; background: currentColor; flex: none; }
+.voyant--pulse { animation: voyant 1.6s ease-in-out infinite; }
+@keyframes voyant { 50% { opacity: 0.25; transform: scale(0.7); } }
+
+/* ---------- Boutons : transparents, filet fin, minimalistes ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 44px; padding: 0 1.1em; border-radius: 999px; cursor: pointer;
+  font: inherit; font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.04em;
+  color: var(--blanc); text-decoration: none;
+  background: transparent; border: 1px solid rgb(255 255 255 / 0.3);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.bouton:hover, .bouton:focus-visible { border-color: var(--blanc); background: rgb(255 255 255 / 0.06); }
+.bouton--plein { background: transparent; border-color: rgb(255 255 255 / 0.3); }
+.bouton--plein:hover, .bouton--plein:focus-visible { border-color: var(--blanc); background: rgb(255 255 255 / 0.06); }
+.bouton[aria-pressed="true"] { border-color: var(--blanc); background: rgb(255 255 255 / 0.12); color: var(--blanc); }
+
+/* Lien fléché : le plus sobre, pour renvoyer vers une autre page */
+.lien-fleche {
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.6em 0; min-height: 44px;
+  font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--blanc); text-decoration: none;
+}
+.lien-fleche::after { content: "→"; transition: transform 0.3s var(--ease-sortie); }
+.lien-fleche:hover::after, .lien-fleche:focus-visible::after { transform: translateX(6px); }
+.lien-fleche:hover, .lien-fleche:focus-visible { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+:where(.page) :focus-visible { outline: 2px solid var(--blanc); outline-offset: 3px; }
+
+/* ---------- Chiffres clés ---------- */
+.donnees { display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin: 0; }
+.donnee { margin: 0; }
+.donnee dt { font-size: var(--t-mini); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(228 228 228 / 0.7); }
+.donnee dd { margin: 0.2em 0 0; font-family: var(--f-titre); font-size: clamp(1.6rem, calc(var(--u) * 44), 3.25rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.donnee dd small { font-size: 0.45em; letter-spacing: 0.04em; }
+
+/* ---------- Horodatage, sources, notes ---------- */
+.horodatage { font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.06em; color: rgb(228 228 228 / 0.7); font-variant-numeric: tabular-nums; }
+.source { font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); }
+.source a, .page a:not(.bouton):not(.carte-lien) { color: inherit; text-underline-offset: 0.2em; }
+.note { margin-top: var(--e-3); font-size: var(--t-mini); color: rgb(228 228 228 / 0.65); max-width: 70ch; line-height: 1.5; }
+
+/* ---------- Cartes-liens (renvois vers les autres pages) : un filet, un titre, une flèche ---------- */
+.carte-lien, .carte-lien.panneau {
+  display: block; color: inherit; text-decoration: none; height: 100%;
+  background: none; border: 0; border-top: 1px solid rgb(255 255 255 / 0.22); border-radius: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none; padding: var(--e-2) 0 0;
+  transition: border-color 0.3s ease;
+}
+.carte-lien h3 { font-size: clamp(1.05rem, calc(var(--u) * 22), 1.5rem); }
+.carte-lien p { color: rgb(228 228 228 / 0.72); font-size: var(--t-petit); }
+.carte-lien:hover, .carte-lien:focus-visible { border-top-color: var(--blanc); }
+.carte-lien .fleche::after { content: " →"; }
+.carte-lien .fleche { display: inline-block; margin-top: var(--e-1); font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; transition: transform 0.3s var(--ease-sortie); }
+.carte-lien:hover .fleche, .carte-lien:focus-visible .fleche { transform: translateX(6px); }
+
+/* ---------- Mode dégradé : les titres de page glitchent comme ceux de l'accueil ---------- */
+.degrade .page__titre { animation: glitch 4.6s steps(1, end) infinite; }
+
+@media (max-width: 860px) {
+  .page { padding-top: calc(var(--haut-entete) + var(--e-3)); }
+  .page__tete { margin-bottom: var(--e-4); }
+  .section { margin-top: var(--e-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voyant--pulse, .degrade .page__titre { animation: none !important; }
+  .carte-lien .fleche, .lien-fleche::after { transition: none; }
+}

@@ -1,0 +1,129 @@
+/* Xenon — page Actualités : veille « signal anormal » (EVT06-C) et journal de bord technique (EVT02-B). */
+
+/* ---------- Dernière alerte ---------- */
+.veille { display: grid; gap: var(--e-3); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+.veille__haut { display: flex; gap: var(--e-3); align-items: center; grid-column: 1 / -1; }
+.veille__statut { min-width: 0; }
+.veille__etiquettes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.veille__titre {
+  margin: var(--e-1) 0 0; font-family: var(--f-titre); line-height: 1.1;
+  font-size: clamp(1.6rem, calc(var(--u) * 48), 3.5rem);
+}
+.veille .horodatage { margin: 0.4em 0 0; }
+.veille__donnees { align-self: start; }
+.veille__donnees .donnee dd { font-size: clamp(1.1rem, calc(var(--u) * 26), 1.8rem); line-height: 1.2; text-wrap: balance; }
+.veille__majs h3 { margin-bottom: var(--e-2); }
+.veille__lien { margin: var(--e-2) 0 0; }
+
+/* Indicateur visuel : ondes qui partent du point d'émission */
+.veille__radar {
+  --duree: 3s; position: relative; flex: none; width: clamp(84px, calc(var(--u) * 120), 140px); aspect-ratio: 1;
+  border-radius: 50%; background: radial-gradient(circle, rgb(179 21 21 / 0.28), rgb(179 21 21 / 0) 70%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.veille__radar span {
+  position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgb(255 90 110 / 0.9);
+  animation: onde var(--duree) cubic-bezier(0.2, 0.6, 0.3, 1) infinite; opacity: 0;
+}
+/* Délais négatifs : les trois ondes sont réparties sur le cycle dès l'affichage */
+.veille__radar span:nth-child(2) { animation-delay: calc(var(--duree) / -3); }
+.veille__radar span:nth-child(3) { animation-delay: calc(var(--duree) * -2 / 3); }
+.veille__radar i {
+  position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; margin: -11% 0 0 -11%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 20%, rgb(255 90 110) 45%, rgb(179 21 21 / 0) 72%);
+  animation: coeur 1.6s ease-in-out infinite;
+}
+@keyframes onde { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes coeur { 50% { transform: scale(0.75); opacity: 0.7; } }
+/* Confidentiel : plus sobre, gris, plus lent */
+.veille[data-etat="confidentiel"] { border-color: rgb(255 255 255 / 0.2); box-shadow: none; }
+.veille[data-etat="confidentiel"] .veille__radar { --duree: 4.5s; background: radial-gradient(circle, rgb(228 228 228 / 0.12), transparent 70%); }
+.veille[data-etat="confidentiel"] .veille__radar span { border-color: rgb(228 228 228 / 0.6); }
+.veille[data-etat="confidentiel"] .veille__radar i { background: radial-gradient(circle, #fff 0 20%, rgb(228 228 228 / 0.6) 45%, transparent 72%); }
+
+.caviarde { display: inline-block; }
+.caviarde > [aria-hidden] { display: inline-block; color: transparent; background: rgb(228 228 228 / 0.3); border-radius: 3px; line-height: 1; user-select: none; }
+
+/* Mises à jour horodatées */
+.majs { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgb(255 255 255 / 0.2); }
+.maj { position: relative; padding: 0 0 var(--e-2) var(--e-3); }
+.maj::before {
+  content: ""; position: absolute; left: -5px; top: 0.35em; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--blanc); box-shadow: 0 0 0 4px rgb(24 4 44 / 0.8);
+}
+.maj:first-child::before { background: var(--rouge); box-shadow: 0 0 0 4px rgb(179 21 21 / 0.3); }
+.maj p { margin: 0; }
+.maj__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; }
+.maj__titre { font-family: var(--f-titre); font-size: clamp(1.05rem, calc(var(--u) * 21), 1.4rem); margin-top: 0.35em !important; }
+.maj__texte { margin-top: 0.3em !important; line-height: var(--i-texte); color: rgb(228 228 228 / 0.88); max-width: 60ch; }
+
+/* ---------- Journal de bord ---------- */
+.journal { padding: 0; overflow: hidden; }
+.journal__table { width: 100%; border-collapse: collapse; font-size: var(--t-petit); }
+.journal__table th, .journal__table td { text-align: left; vertical-align: top; padding: var(--e-2) var(--e-2); }
+.journal__table thead th {
+  font-family: var(--f-titre); font-weight: 400; font-size: var(--t-mini); letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgb(228 228 228 / 0.75); border-bottom: 1px solid rgb(255 255 255 / 0.15); white-space: nowrap;
+}
+.journal__table tbody tr + tr { border-top: 1px solid rgb(255 255 255 / 0.1); }
+.journal__table tbody th { font-weight: 400; }
+.journal__table thead th:first-child, .journal__table td:first-child { padding-left: var(--e-3); }
+.journal__table thead th:last-child, .journal__table td:last-child { padding-right: var(--e-3); }
+.incident__ref { display: block; margin-top: 0.3em; font-size: var(--t-mini); color: rgb(228 228 228 / 0.6); }
+.incident__nature { display: block; font-family: var(--f-titre); font-size: clamp(1rem, calc(var(--u) * 19), 1.3rem); line-height: 1.25; }
+.incident__impact { display: block; margin-top: 0.4em; line-height: 1.45; color: rgb(228 228 228 / 0.85); }
+.incident__impact strong { font-weight: 400; color: rgb(228 228 228 / 0.65); }
+.incident__resolution { margin: 0; line-height: 1.45; }
+.incident__suivi { list-style: none; margin: 0.6em 0 0; padding: 0; font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); line-height: 1.5; }
+.incident__suivi time { font-family: var(--f-titre); color: rgb(228 228 228 / 0.9); margin-right: 0.3em; }
+
+/* Gravité : 1, 2 ou 3 barres allumées */
+.gravite { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; font-family: var(--f-titre); }
+.gravite__barres { display: inline-flex; gap: 3px; align-items: flex-end; height: 12px; }
+.gravite__barres i { width: 4px; border-radius: 1px; background: rgb(255 255 255 / 0.22); }
+.gravite__barres i:nth-child(1) { height: 40%; }
+.gravite__barres i:nth-child(2) { height: 70%; }
+.gravite__barres i:nth-child(3) { height: 100%; }
+.gravite--faible i:nth-child(1),
+.gravite--moyenne i:nth-child(-n + 2),
+.gravite--haute i { background: var(--blanc); }
+.gravite--haute i { background: #ff6b7d; }
+/* Statut */
+.statut--en-cours { background: var(--rouge); border-color: var(--rouge); }
+.statut--surveillance { border-color: rgb(255 140 150 / 0.8); }
+.statut--resolu { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+
+/* ---------- À suivre ---------- */
+.suivre { list-style: none; margin: 0; padding: 0; }
+.suivre li { display: flex; }
+.suivre .carte-lien { flex: 1; }
+
+/* ---------- Tablette / mobile ---------- */
+@media (max-width: 960px) {
+  .veille { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .veille__haut { align-items: flex-start; }
+  /* Le tableau devient une pile de cartes ; chaque cellule rappelle son intitulé */
+  .journal { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+  .journal__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .journal__table, .journal__table tbody, .journal__table tr, .journal__table th, .journal__table td { display: block; width: 100%; }
+  .journal__table tbody tr {
+    border-radius: 18px; border: 1px solid rgb(255 255 255 / 0.12); padding: var(--e-2) var(--e-3);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02) 45%), rgb(24 4 44 / 0.55);
+  }
+  .journal__table tbody tr + tr { margin-top: var(--e-2); border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .journal__table th, .journal__table td { padding: 0.5em 0 !important; }
+  .journal__table td::before, .journal__table tbody th::before {
+    content: attr(data-label); display: block; margin-bottom: 0.25em;
+    font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(228 228 228 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veille__radar span, .veille__radar i { animation: none !important; }
+  .veille__radar span { opacity: 0.5; }
+  .veille__radar span:nth-child(1) { transform: scale(0.45); }
+  .veille__radar span:nth-child(2) { transform: scale(0.72); }
+  .veille__radar span:nth-child(3) { transform: scale(1); opacity: 0.3; }
+}

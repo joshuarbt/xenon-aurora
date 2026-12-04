@@ -1,0 +1,33 @@
+/* Xenon — textes FR / EN de la page Galerie (mission EVT01-C). */
+Object.assign(window.XENON_TEXTES.fr, {
+  "gal.meta": "Galerie — Xenon",
+  "gal.surtitre": "Premier contact visuel",
+  "gal.titre": "Galerie",
+  "gal.chapo": "Les premières images de Kepler-452c, arrivées au Centre de Contrôle Aurora pendant le survol de la zone Alpha.",
+  "gal.section": "Kepler-452c, vue de l’Odyssey IV",
+  "gal.consigne": "Touchez ou cliquez une image pour l’agrandir. Flèches du clavier pour naviguer, Échap pour fermer.",
+  "gal.note": "Visuels de synthèse réalisés par la cellule Xenon dans Blender, à partir du modèle 3D de la planète utilisé sur ce site. Lieux, dates et équipiers d’après la transmission EVT-01 du 03/12 à 09:45.",
+  "gal.lieu": "Lieu",
+  "gal.date": "Date",
+  "gal.astronaute": "Équipier",
+  "gal.agrandir": "Agrandir l’image : ",
+  "gal.prec": "Image précédente",
+  "gal.suiv": "Image suivante",
+  "gal.fermer": "Fermer",
+});
+Object.assign(window.XENON_TEXTES.en, {
+  "gal.meta": "Gallery — Xenon",
+  "gal.surtitre": "First visual contact",
+  "gal.titre": "Gallery",
+  "gal.chapo": "The first images of Kepler-452c, received by Aurora Control Centre during the flyover of zone Alpha.",
+  "gal.section": "Kepler-452c, seen from the Odyssey IV",
+  "gal.consigne": "Tap or click an image to enlarge it. Arrow keys to browse, Escape to close.",
+  "gal.note": "Computer-generated visuals made by the Xenon cell in Blender, from the planet 3D model used on this site. Places, dates and crew from transmission EVT-01, 3 Dec, 09:45.",
+  "gal.lieu": "Place",
+  "gal.date": "Date",
+  "gal.astronaute": "Crew member",
+  "gal.agrandir": "Enlarge image: ",
+  "gal.prec": "Previous image",
+  "gal.suiv": "Next image",
+  "gal.fermer": "Close",
+});

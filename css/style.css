@@ -1,0 +1,547 @@
+/* ==========================================================
+   Xenon — charte issue de la maquette Figma (Marcorp2)
+   Titres : Anta (« visible de loin, futuriste, marquante »)
+   Textes : Quantico (« lisible, agréable, futuriste »)
+   ========================================================== */
+
+@font-face {
+  font-family: "Anta";
+  src: url("../assets/polices/anta-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anta";
+  src: url("../assets/polices/anta-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Quantico";
+  src: url("../assets/polices/quantico-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Quantico";
+  src: url("../assets/polices/quantico-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* Palette de la fiche DA */
+  --prune: #4c0d2c;
+  --bordeaux: #6f0e0e;
+  --rouge: #b31515;
+  --nuit: #18042c;
+  --blanc: #e4e4e4;
+  --gris: #d9d9d9;
+  --lune: rgb(217 217 217 / 0.61);
+
+  --f-titre: "Anta", system-ui, sans-serif;
+  --f-texte: "Quantico", system-ui, sans-serif;
+
+  /* --u = 1 px de la maquette (écran 1280 × 832), ramené à l'écran réel.
+     On prend le plus petit des deux rapports : la typo suit la largeur ET la hauteur,
+     elle ne déborde donc ni sur un téléphone en paysage ni sur un écran très large. */
+  --u: min(calc(100vw / 1280), calc(100vh / 832));
+
+  /* Échelle typographique (valeur maquette × --u, avec un plancher lisible et un plafond) */
+  --t-titre: clamp(2.5rem, calc(var(--u) * 120), 11rem);    /* 120 px */
+  --t-sous: clamp(1.125rem, calc(var(--u) * 36), 3.25rem);  /* 36 px */
+  --t-texte: clamp(1rem, calc(var(--u) * 22), 1.75rem);     /* 22 px (maquette 24, interligne plus aéré) */
+  --t-nav: clamp(0.875rem, calc(var(--u) * 18), 1.5rem);    /* réduit à la demande (maquette : 30 px) */
+  --t-petit: clamp(0.875rem, calc(var(--u) * 15), 1.125rem);
+  --t-mini: clamp(0.75rem, calc(var(--u) * 13), 1rem);
+
+  /* Interlignes */
+  --i-titre: 1.08;
+  --i-texte: 1.45;
+
+  /* Espacements : une seule échelle (plancher en rem, puis proportionnelle à l'écran) */
+  --e-1: clamp(0.5rem, calc(var(--u) * 8), 0.875rem);
+  --e-2: clamp(0.75rem, calc(var(--u) * 16), 1.5rem);
+  --e-3: clamp(1.25rem, calc(var(--u) * 28), 2.5rem);
+  --e-4: clamp(2rem, calc(var(--u) * 56), 5rem);
+  --e-5: clamp(3rem, calc(var(--u) * 96), 8rem);
+
+  --marge: clamp(20px, 3.75vw, 112px);
+  --haut-alerte: 36px; /* bandeau d'alerte des communications */
+  --haut-entete: calc(clamp(56px, calc(var(--u) * 72), 104px) + var(--haut-alerte)); /* place réservée sous l'en-tête et le bandeau */
+  --mesure: 32ch; /* largeur des paragraphes (≈ 433 px de la maquette) */
+  --s: 1; /* échelle « cover » de la scène 1280 × 832, calculée en JS */
+
+  --ease-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--prune);
+  color: var(--blanc);
+  font-family: var(--f-texte);
+  font-size: var(--t-texte);
+  line-height: var(--i-texte);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body.en-chargement { overflow: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blanc); outline-offset: 4px; }
+
+.lien-evitement {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 14px; background: var(--blanc); color: var(--prune);
+}
+.lien-evitement:focus { top: 12px; }
+
+/* ---------- Scène 1280 × 832 mise à l'échelle (comme un « cover ») ---------- */
+.scene {
+  position: absolute; left: 50%; top: 50%;
+  width: 1280px; height: 832px;
+  transform: translate(-50%, -50%) scale(var(--s));
+  pointer-events: none;
+}
+
+/* ---------- Taches rouges floutées (Ellipse 2/4 de la maquette) ---------- */
+.tache {
+  position: absolute; left: 0; top: 0;
+  width: 1014px; height: 1144px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--bordeaux), var(--rouge));
+  opacity: 0.65;
+  filter: blur(75px);
+  transform: translate(var(--x, 0px), var(--y, 0px));
+  will-change: transform;
+}
+
+/* ---------- Fond commun ---------- */
+.fond { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.fond .tache { transition: transform 1.4s var(--ease-sortie), opacity 1s ease; }
+.planete-entree {
+  position: absolute; inset: 0;
+  opacity: 0; transform: translateY(140px);
+  transition: opacity 1.2s ease, transform 1.8s var(--ease-sortie);
+}
+.fond.intro .planete-entree { opacity: 1; transform: none; }
+.planete--3d { height: 1000px; } /* rendu 3D : boîte carrée, disque de 917 px au centre */
+.planete {
+  position: absolute; left: 0; top: 0;
+  width: 1000px; height: 917.4px; max-width: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* ---------- Écran de chargement ---------- */
+.chargement {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: var(--prune);
+  overflow: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.chargement__logo { position: relative; width: clamp(200px, calc(var(--u) * 411), 640px); color: var(--blanc); overflow: visible; }
+
+.chargement__logo .logo-etoile {
+  /* pivot au centre de l'étoile, dans le repère du logo */
+  transform-box: view-box;
+  transform-origin: 1112px 507px;
+  transform: scale(0);
+}
+body.charge .chargement { opacity: 0; visibility: hidden; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: fixed; inset: var(--haut-alerte) 0 auto 0; z-index: 20;
+  display: flex; align-items: center; gap: var(--e-3);
+  padding: clamp(12px, calc(var(--u) * 37), 52px) var(--marge) var(--e-1);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-sortie);
+}
+.entete.masque { transform: translateY(calc(-130% - var(--haut-alerte))); }
+.entete::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(24 4 44 / 0.28);
+  backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.entete.verre::before { opacity: 1; }
+.entete > * { pointer-events: auto; }
+.entete__logo { flex: none; transition: color 0.3s ease, opacity 0.5s ease; width: clamp(72px, calc(var(--u) * 118), 180px); color: var(--blanc); }
+.entete__logo svg { width: 100%; height: auto; overflow: visible; }
+.entete__logo:hover, .entete__logo:focus-visible { color: var(--nuit); } /* #18042C, couleur de la charte */
+.entete__nav { margin-left: auto; }
+.entete__nav ul { display: flex; gap: clamp(1.25rem, calc(var(--u) * 48), 4rem); margin: 0; padding: 0; list-style: none; }
+.entete__nav a, .entete__langue {
+  font-family: var(--f-titre); font-size: var(--t-nav);
+  text-decoration: none; white-space: nowrap; letter-spacing: 0.02em;
+}
+.entete__nav a { position: relative; }
+.entete__nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.3em; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s var(--ease-sortie);
+}
+.entete__nav a:hover::after, .entete__nav a:focus-visible::after { transform: scaleX(1); }
+.entete__langue { margin-left: var(--e-2); }
+.langue { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--f-titre); font-size: var(--t-nav); }
+.langue button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  opacity: 0.55; transition: opacity 0.25s ease;
+}
+.langue button:hover { opacity: 0.9; }
+.langue button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 0.3em; }
+.entete__nav, .entete__langue { transition: opacity 0.5s ease, transform 0.6s var(--ease-sortie); }
+
+/* État A de la maquette : « Accueil » et « à propos » pas encore visibles */
+
+.burger {
+  margin-left: var(--e-3);
+  width: 49px; height: 37px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: none; align-content: space-between; position: relative; z-index: 31;
+}
+.burger span { display: block; height: 7px; background: var(--gris); transition: transform 0.4s var(--ease-sortie), opacity 0.3s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(15px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-15px) rotate(-45deg); }
+
+/* ---------- Menu plein écran ---------- */
+.menu {
+  position: fixed; inset: 0; z-index: 15;
+  display: grid; align-content: center; padding: calc(var(--haut-entete) + var(--e-3)) var(--marge) var(--e-4);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 40%), rgb(24 4 44 / 0.72);
+  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+.menu[hidden] { display: none; }
+@media (min-width: 861px) { .menu { display: none !important; } }
+.menu ul { margin: 0; padding: 0; list-style: none; }
+.menu a {
+  display: inline-block; font-family: var(--f-titre); font-size: clamp(2.25rem, min(11vw, 9vh), 5.5rem);
+  text-decoration: none; line-height: 1.15;
+  opacity: 0; transform: translateY(24px);
+  animation: menu-entree 0.6s var(--ease-sortie) forwards;
+}
+.menu li:nth-child(2) a { animation-delay: 0.05s; }
+.menu li:nth-child(3) a { animation-delay: 0.1s; }
+.menu li:nth-child(4) a { animation-delay: 0.15s; }
+.menu a:hover, .menu a:focus-visible { color: var(--rouge); }
+.menu__langue { margin-top: var(--e-4); font-size: 1.375rem; }
+@keyframes menu-entree { to { opacity: 1; transform: none; } }
+
+/* ---------- Textes communs ---------- */
+.titre { font-family: var(--f-titre); font-weight: 400; font-size: var(--t-titre); line-height: var(--i-titre); margin: 0; text-wrap: balance; }
+.texte { margin: var(--e-2) 0 0; max-width: var(--mesure); line-height: var(--i-texte); text-wrap: pretty; }
+
+main { position: relative; z-index: 2; }
+
+/* ---------- 1. Accueil ---------- */
+.accueil { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.accueil__texte {
+  position: absolute; left: max(var(--marge), 11.17vw); top: 30vh;
+  display: inline-block;
+}
+.accueil__titre {
+  font-family: var(--f-titre); font-weight: 400; font-size: var(--t-titre);
+  line-height: var(--i-titre); margin: 0; letter-spacing: 0; white-space: nowrap;
+  transform: translateY(-0.125em);
+  transition: transform 0.9s var(--ease-sortie), opacity 1s ease;
+}
+.accueil__surtitre { font-size: var(--t-sous); line-height: 1.2; margin: 0; }
+.accueil__surtitre {
+  position: absolute; left: 0; bottom: 100%; margin-bottom: -0.3em;
+  opacity: 0; transform: translateY(-0.6em);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-sortie);
+}
+/* Intro : « Découvrez la » apparaît d'abord, puis « MISSION AURORA » ~0,8 s après */
+.accueil:not(.intro) .accueil__titre { opacity: 0; transform: translateY(0.3em); }
+.accueil.intro .accueil__surtitre { opacity: 1; transform: none; }
+.accueil.intro .accueil__titre { transform: none; transition-delay: 0.8s; }
+
+/* ---------- 3. À propos de la cellule (SOC-03) ---------- */
+.apropos {
+  position: relative; z-index: 2; width: min(100%, 1440px); margin-inline: auto;
+  padding: var(--e-5) var(--marge) var(--e-5) max(var(--marge), calc(var(--u) * 107));
+}
+.apropos__titre { font-family: var(--f-titre); font-weight: 400; margin: 0; font-size: clamp(2.2rem, calc(var(--u) * 80), 6.5rem); line-height: var(--i-titre); }
+.apropos__chapo { margin: var(--e-3) 0 0; max-width: 44ch; font-size: var(--t-texte); line-height: var(--i-texte); text-wrap: pretty; }
+.apropos__piliers { list-style: none; margin: var(--e-4) 0 0; padding: 0; display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.apropos__piliers li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--e-2); border-top: 1px solid rgb(255 255 255 / 0.22); }
+.apropos__piliers h3 { font-family: var(--f-titre); font-weight: 400; font-size: clamp(1.15rem, calc(var(--u) * 26), 1.75rem); margin: 0; }
+.apropos__piliers p { flex: 1; margin: var(--e-1) 0 var(--e-1); color: rgb(228 228 228 / 0.78); line-height: var(--i-texte); font-size: var(--t-petit); }
+.apropos__identite { margin: var(--e-3) 0 0; font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); }
+
+/* ---------- Sections épinglées ---------- */
+.epingle { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.objectif { height: 620vh; } /* 100vh épinglés + 7 chapitres × ~74vh de défilement */
+
+.bloc { position: absolute; will-change: opacity, transform; }
+
+/* ---------- 2. L'objectif (maquette « MacBook Air - 15 ») ---------- */
+.titre--capitales { text-transform: uppercase; }
+.objectif .epingle {
+  /* Titre + récit centrés verticalement ; la marge haute réserve la place de l'en-tête (et du bandeau),
+     qui ne recouvre donc jamais le titre quand il réapparaît en remontant */
+  display: grid; align-content: center;
+  padding: calc(var(--haut-entete) + var(--e-3)) var(--marge) var(--e-4) max(var(--marge), calc(var(--u) * 107));
+}
+.objectif__tete { justify-self: start; }
+.progression {
+  position: relative; height: 3px; margin-top: var(--e-2);
+  background: rgb(228 228 228 / 0.2); border-radius: 3px; overflow: hidden;
+}
+.progression__barre {
+  position: absolute; inset: 0; background: var(--blanc); border-radius: inherit;
+  transform: scaleX(0); transform-origin: left center;
+}
+.recit {
+  display: grid; margin-top: var(--e-4);
+  margin-left: calc(var(--u) * 29);
+  width: min(100%, clamp(18rem, calc(var(--u) * 600), 46rem));
+}
+/* Tous les chapitres occupent la même case : chacun grandit et prend la place du précédent */
+.recit__chapitre {
+  grid-area: 1 / 1; margin: 0;
+  font-size: clamp(1.2rem, calc(var(--u) * 32), 2.5rem); line-height: 1.35; text-wrap: pretty;
+  transform-origin: 0 50%;
+}
+.recit__chapitre strong { font-weight: 700; }
+.js-recit .recit__chapitre { opacity: 0; visibility: hidden; }
+.recit__chapitre .mot-recit { display: inline-block; }
+
+/* ---------- Effets de texte ---------- */
+.lettre { display: inline-block; white-space: pre; opacity: 0; transform: translateY(0.45em) rotateX(-70deg); filter: blur(8px);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-sortie), filter 0.7s ease; transition-delay: calc(var(--i) * 45ms); }
+.mot { display: inline-block; white-space: nowrap; }
+.accueil.intro .lettre { opacity: 1; transform: none; filter: none; }
+.accueil__titre { perspective: 600px; }
+
+/* ---------- Contact & pied ---------- */
+.pied {
+  position: relative; z-index: 2; overflow: hidden;
+  padding: var(--e-5) var(--marge) var(--e-3);
+  font-size: var(--t-petit); line-height: 1.5; background: linear-gradient(to bottom, transparent, rgb(24 4 44 / 0.75));
+  border-top: 1px solid rgb(228 228 228 / 0.15);
+}
+.pied__grille, .pied__bas { max-width: 1680px; margin-inline: auto; }
+.pied__grille { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: var(--e-4) var(--e-3); }
+.pied__logo { width: clamp(96px, calc(var(--u) * 128), 176px); margin-bottom: var(--e-2); }
+.pied__marque p { margin: 0; max-width: 34ch; opacity: 0.8; text-wrap: pretty; }
+.pied h2 { font-family: var(--f-titre); font-weight: 400; font-size: clamp(1rem, calc(var(--u) * 19), 1.375rem); line-height: 1.2; margin: 0 0 var(--e-2); letter-spacing: 0.02em; }
+.pied ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--e-1); opacity: 0.85; }
+.pied a { text-decoration: none; }
+.pied a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.pied__langue { font-size: 1em; }
+.pied__bas {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between;
+  margin-top: var(--e-4); padding-top: var(--e-2); border-top: 1px solid rgb(228 228 228 / 0.12);
+  font-size: var(--t-mini); opacity: 0.75;
+}
+.pied__bas p { margin: 0; }
+.pied__credits {
+  position: relative; z-index: 1; max-width: 1680px; margin: var(--e-2) auto 0;
+  display: grid; gap: 0.3em; font-size: var(--t-mini); opacity: 0.6; text-wrap: pretty;
+}
+.pied__credits p { margin: 0; }
+.pied__filigrane {
+  position: absolute; right: -4%; bottom: -18%; width: min(70vw, 900px); z-index: 0;
+  color: var(--blanc); opacity: 0.04; pointer-events: none;
+}
+
+/* ---------- Page Erreur 404 (maquette « MacBook Air - 16 ») ---------- */
+.erreur {
+  position: relative; z-index: 2; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  /* maquette : titre centré, à 347 px du haut d'un écran de 832 px */
+  padding: max(calc(var(--haut-entete) + var(--e-4)), calc(var(--u) * 347)) var(--marge) var(--e-5);
+}
+.erreur .titre { white-space: nowrap; }
+.erreur__texte { max-width: 30ch; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  /* Taches sans flou (filtre coûteux sur téléphone) : un dégradé qui s'estompe donne le même rendu */
+  .tache { filter: none; background: radial-gradient(closest-side, var(--bordeaux) 0%, var(--rouge) 50%, rgb(179 21 21 / 0.35) 75%, rgb(179 21 21 / 0) 100%); }
+  .langue button { min-width: 44px; min-height: 44px; }
+  .menu a { padding: 4px 0; }
+  .accueil__surtitre { margin-bottom: 0; }
+  .entete__nav, .entete__langue { display: none; }
+  .pied__grille { grid-template-columns: 1fr 1fr; }
+  .pied__marque { grid-column: 1 / -1; }
+  /* Burger de taille moyenne : 28 × 20 px visibles, zone tactile de 44 px conservée */
+  .burger { display: grid; margin-left: auto; margin-right: -8px; width: 44px; height: 44px; padding: 12px 8px; box-sizing: border-box; }
+  .burger span { height: 3px; border-radius: 2px; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+  .accueil__texte { top: 34vh; left: var(--marge); right: var(--marge); }
+  /* « MISSION AURORA » tient sur une ligne : le titre fait ~8,4 em de large */
+  .accueil__titre { white-space: nowrap; font-size: min(var(--t-titre), calc((100vw - 2 * var(--marge)) / 8.6)); }
+    .objectif .epingle { padding-top: calc(var(--haut-entete) + var(--e-3)); }
+  .recit { margin-left: 0; margin-top: var(--e-3); }
+  .texte { max-width: 38ch; }
+  /* Cibles tactiles de 44 px sans décaler visuellement l'alignement à gauche */
+  .menu__langue, .pied__langue { margin-left: -12px; }
+}
+
+/* Pied : 3 colonnes sur tablette, 1 sur très petit écran */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .pied__grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pied__marque { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .pied__grille { grid-template-columns: 1fr; }
+}
+
+/* Téléphone en paysage (écran bas) : les textes se placent à côté de la planète et des images */
+@media (orientation: landscape) and (max-height: 540px) {
+  .accueil__texte { top: 26vh; }
+  .accueil__titre { white-space: nowrap; max-width: none; }
+      .objectif .epingle { padding-top: var(--haut-entete); }
+  .objectif .titre { font-size: clamp(2rem, 13vh, 3.5rem); }
+  .recit { margin-top: var(--e-2); width: min(58vw, 34rem); }
+  .recit__chapitre { font-size: clamp(1rem, 5vh, 1.35rem); }
+  .texte { margin-top: var(--e-1); }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chargement__logo .logo-etoile { transform: none; }
+  .lettre { opacity: 1; transform: none; filter: none; }
+  .objectif { height: auto; }
+  .objectif .epingle { position: static; height: auto; overflow: visible; }
+  .recit { display: block; }
+  .recit__chapitre { margin-top: 1em; font-size: var(--t-texte); }
+  .progression { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* =========================================================
+   Mode dégradé — mission EVT04-C (tempête solaire M4, protocole COM-DEGRAD)
+   html.degrade : effets actifs ; sans la classe : retour à la normale.
+   ========================================================= */
+.visuellement-cache {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Bandeau d'alerte, toujours visible : il donne le statut et porte le bouton de bascule */
+.alerte {
+  position: fixed; inset: 0 0 auto 0; z-index: 32; height: var(--haut-alerte);
+  display: flex; align-items: center; gap: 12px; padding: 0 var(--marge);
+  font-size: var(--t-mini); line-height: 1; color: var(--blanc);
+  background: rgb(24 4 44 / 0.94); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.12);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.degrade .alerte {
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0) 0 14px, rgb(0 0 0 / 0.1) 14px 28px), var(--rouge);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.25);
+}
+body.en-chargement .alerte { opacity: 0; }
+.alerte__texte {
+  flex: 1; min-width: 0; margin: 0; display: flex; align-items: baseline; gap: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.alerte__etat { font-family: var(--f-titre); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
+.alerte__detail { overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+/* Un seul état affiché à la fois */
+html:not(.degrade) .alerte__etat--degrade, html:not(.degrade) .alerte__detail--degrade,
+.degrade .alerte__etat--normal, .degrade .alerte__detail--normal { display: none; }
+
+/* Indicateur de signal : 4 barres, 1 seule allumée pendant la tempête (débit à 10 %) */
+.alerte__signal { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.alerte__signal i { width: 3px; background: currentColor; border-radius: 1px; }
+.alerte__signal i:nth-child(1) { height: 25%; }
+.alerte__signal i:nth-child(2) { height: 50%; }
+.alerte__signal i:nth-child(3) { height: 75%; }
+.alerte__signal i:nth-child(4) { height: 100%; }
+.degrade .alerte__signal i:not(:first-child) { opacity: 0.25; }
+.degrade .alerte__signal i:first-child { animation: signal 1.1s steps(2, jump-none) infinite; }
+@keyframes signal { 50% { opacity: 0.3; } }
+
+.alerte__bouton {
+  flex: none; min-height: 28px; padding: 0 12px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; font-family: var(--f-titre); cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.alerte__bouton:hover, .alerte__bouton:focus-visible { background: var(--blanc); color: var(--nuit); }
+.alerte__bouton:focus-visible { outline: 2px solid var(--blanc); outline-offset: 2px; }
+/* Zone tactile de 44 px sans agrandir le bandeau */
+.alerte__bouton { position: relative; }
+.alerte__bouton::after { content: ""; position: absolute; inset: -8px -4px; }
+
+/* Lignes de balayage + neige statique, par-dessus tout mais sans bloquer les clics */
+.degrade body::after {
+  content: ""; position: fixed; inset: -120px; z-index: 40; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.16) 2px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16; mix-blend-mode: overlay;
+  animation: neige 0.5s steps(5) infinite;
+}
+@keyframes neige {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-37px, 23px); } 40% { transform: translate(51px, -41px); }
+  60% { transform: translate(-19px, -67px); } 80% { transform: translate(73px, 29px); } 100% { transform: translate(0, 0); }
+}
+/* Bande d'interférence qui descend lentement l'écran */
+.degrade body::before {
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 18vh; z-index: 39; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), rgb(255 255 255 / 0.07) 45%, rgb(255 80 110 / 0.08) 55%, rgb(255 255 255 / 0));
+  animation: interference 7s linear infinite;
+}
+@keyframes interference { from { transform: translateY(-20vh); } to { transform: translateY(105vh); } }
+
+/* Signal instable : le fond (planète, taches) décroche par à-coups */
+.degrade .fond .scene { animation: decrochage 5.3s steps(1, end) infinite; }
+@keyframes decrochage {
+  0%, 100% { opacity: 1; translate: 0 0; }
+  61% { opacity: 0.55; translate: 14px 0; }
+  62% { opacity: 1; translate: -9px 0; }
+  63% { translate: 0 0; }
+  88% { opacity: 0.7; translate: 0 -6px; }
+  89% { opacity: 1; translate: 0 0; }
+}
+.degrade .planete--3d { animation: chromatique 3.7s steps(1, end) infinite; }
+@keyframes chromatique {
+  0%, 100% { filter: none; }
+  42% { filter: hue-rotate(-25deg) saturate(1.6); }
+  43% { filter: none; }
+  77% { filter: contrast(1.4) brightness(1.15); }
+  78% { filter: none; }
+}
+
+/* Titres : séparation des couches rouge / cyan et léger tressautement, par brèves salves */
+.degrade .accueil__titre, .degrade .objectif .titre, .degrade .erreur .titre { animation: glitch 4.2s steps(1, end) infinite; }
+.degrade .objectif .titre { animation-delay: -1.7s; }
+@keyframes glitch {
+  0%, 100% { text-shadow: none; translate: 0 0; }
+  70% { text-shadow: -3px 0 rgb(255 40 80 / 0.8), 3px 0 rgb(40 220 255 / 0.7); translate: 2px 0; }
+  71% { text-shadow: 2px 0 rgb(255 40 80 / 0.8), -2px 0 rgb(40 220 255 / 0.7); translate: -3px 1px; }
+  72% { text-shadow: none; translate: 0 0; }
+  73% { text-shadow: -1px 0 rgb(255 40 80 / 0.6), 1px 0 rgb(40 220 255 / 0.5); translate: 1px 0; }
+  74% { text-shadow: none; translate: 0 0; }
+}
+/* Les textes courants restent nets : lisibilité d'abord */
+
+@media (max-width: 860px) {
+  :root { --haut-alerte: 34px; }
+  .alerte { gap: 10px; }
+  .alerte__detail, .alerte__long { display: none !important; }
+  .alerte__etat { letter-spacing: 0.03em; }
+}
+@media (min-width: 861px) { .alerte__court { display: none !important; } }
+@media (max-width: 360px) {
+  .alerte { gap: 8px; font-size: 11px; }
+  .alerte__etat { letter-spacing: 0; }
+  .alerte__bouton { padding: 0 10px; }
+}
+/* Réduire les animations : on garde l'état visuel (bandeau, lignes) sans clignotement ni mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .degrade body::after, .degrade body::before, .degrade .fond .scene, .degrade .planete--3d,
+  .degrade .accueil__titre, .degrade .objectif .titre, .degrade .erreur .titre,
+  .degrade .alerte__signal i:first-child { animation: none !important; }
+  .degrade body::before { display: none; }
+}

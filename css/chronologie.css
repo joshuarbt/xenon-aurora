@@ -1,0 +1,40 @@
+/* Xenon — page Chronologie : frise verticale des transmissions officielles. */
+
+/* Filtres par catégorie */
+.filtres { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.filtre { font-size: var(--t-mini); min-height: 40px; padding: 0 1em; }
+.filtres__compte { margin: var(--e-2) 0 var(--e-4); font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); }
+
+/* Frise : un fil vertical, un point par transmission */
+.frise { --fil: clamp(18px, calc(var(--u) * 28), 32px); position: relative; list-style: none; margin: 0; padding: 0 0 0 calc(var(--fil) * 1.6); display: grid; gap: var(--e-3); max-width: 58rem; }
+.frise::before {
+  content: ""; position: absolute; left: calc(var(--fil) * 0.5); top: 0.6rem; bottom: 0.6rem; width: 1px;
+  background: linear-gradient(to bottom, rgb(228 228 228 / 0), rgb(228 228 228 / 0.45) 6%, rgb(228 228 228 / 0.45) 94%, rgb(228 228 228 / 0));
+}
+.frise__item { position: relative; scroll-margin-top: calc(var(--haut-entete) + var(--e-2)); }
+.frise__point {
+  position: absolute; top: calc(var(--e-3) + 0.35em); left: calc(var(--fil) * -1.1 - 6px);
+  width: 13px; height: 13px; border-radius: 50%; background: var(--nuit); border: 2px solid var(--blanc);
+}
+.frise__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.9em; margin: 0 0 var(--e-1); }
+.frise__carte h3 { margin-top: var(--e-1); }
+.frise__lien { font-family: var(--f-titre); font-size: var(--t-petit); }
+.frise__lien a { text-decoration: none; border-bottom: 1px solid rgb(228 228 228 / 0.5); padding-bottom: 2px; }
+.frise__lien a:hover, .frise__lien a:focus-visible { border-bottom-color: currentColor; }
+
+/* Couleur par catégorie (charte : rouge, nuit, blanc) */
+.cat--alerte .frise__point, .cat--mystere .frise__point { background: var(--rouge); border-color: var(--rouge); }
+.cat--alerte .frise__cat { background: var(--rouge); border-color: var(--rouge); }
+.cat--mystere .frise__cat { border-color: var(--rouge); }
+.cat--decouverte .frise__point { background: var(--blanc); }
+.cat--decouverte .frise__cat { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+.cat--emotion .frise__cat, .cat--respiration .frise__cat { border-style: dashed; }
+.cat--mystere .frise__point { box-shadow: 0 0 0 4px rgb(179 21 21 / 0.25); }
+
+/* Apparition douce au défilement */
+.frise--anime .frise__item { transition: opacity 0.7s ease, transform 0.7s var(--ease-sortie); transition-delay: calc(var(--i, 0) * 60ms); }
+.frise--anime .frise__item:not(.est-visible) { opacity: 0; transform: translateY(28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .frise--anime .frise__item { opacity: 1 !important; transform: none !important; transition: none; }
+}

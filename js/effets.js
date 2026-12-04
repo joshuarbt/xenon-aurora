@@ -70,7 +70,7 @@
 
   const blocs = [...page.querySelectorAll(".section > *:not(.section__tete), .section__tete > *:not(.section__titre), .section__tete > div > *:not(.section__titre), .grille > *")]
     .filter((el, i, tous) => !tous.some((autre) => autre !== el && autre.contains(el)) && !el.matches(".frise"));
-  gsap.set(blocs, { autoAlpha: 0, y: 48 });
+  gsap.set(blocs, { autoAlpha: 0, y: 60, z: -260, rotationX: 12, rotationY: (i) => (i % 2 ? -8 : 8), transformPerspective: 1100 }); /* MAX : les blocs arrivent du fond */
 
   const suite = page.querySelector(".suite");
   const prets = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -80,7 +80,7 @@
     if (parcours) tl.to(parcours, { autoAlpha: 1, duration: 0.8, onComplete: () => parcours.classList.add("est-visible") }, 0);
     if (titre) {
       gsap.set(titre, { autoAlpha: 1 });
-      const st = SplitText.create(titre, { type: "lines,words,chars", mask: "lines", aria: "auto" });
+      const st = SplitText.create(titre, { type: "lines,words,chars", mask: "lines", aria: "auto", charsClass: "max__c" });
       tl.from(st.chars, { yPercent: 115, duration: 1.2, ease: EASE, stagger: 0.028 }, 0.05);
     }
     if (autres.length) tl.to(autres, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, stagger: 0.1, startAt: { y: 24 } }, 0.45);
@@ -94,7 +94,7 @@
     // 3. Blocs : montent par petits groupes
     ScrollTrigger.batch(blocs, {
       start: "top 90%", once: true,
-      onEnter: (lot) => gsap.to(lot, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.09, overwrite: true }),
+      onEnter: (lot) => gsap.to(lot, { autoAlpha: 1, y: 0, z: 0, rotationX: 0, rotationY: 0, duration: 1.5, ease: EASE, stagger: 0.1, overwrite: true }),
     });
 
     // 4. « Étape suivante » : le titre se dévoile, la flèche suit la souris
@@ -118,7 +118,7 @@
     }
 
     // Sécurité : tout bloc déjà passé à l'écran est affiché, même si un déclencheur a été manqué
-    const filet = () => blocs.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight && getComputedStyle(el).visibility === "hidden") gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.8, ease: EASE }); });
+    const filet = () => blocs.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight && getComputedStyle(el).visibility === "hidden") gsap.to(el, { autoAlpha: 1, y: 0, z: 0, rotationX: 0, rotationY: 0, duration: 0.8, ease: EASE }); });
     setTimeout(filet, 2500);
     addEventListener("scroll", () => { clearTimeout(filet.t); filet.t = setTimeout(filet, 400); }, { passive: true });
 

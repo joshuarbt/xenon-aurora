@@ -1,0 +1,61 @@
+/* Xenon MAX — toile 3D, bandeaux, anneau de navigation, bouton FX. */
+.max__toile { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.max main, .max footer { position: relative; z-index: 1; }
+
+/* Éléments qui flottent : on prévient le navigateur */
+.max main .page__titre, .max main .section__titre, .max main .donnee, .max main .membre { will-change: translate; }
+.max__c { display: inline-block; }
+
+/* Bandeaux géants */
+.max__bande { position: relative; overflow: hidden; margin: clamp(2rem, 6vw, 5rem) 0; transform: rotate(-2deg) scale(1.04); pointer-events: none; user-select: none; }
+.max__piste { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+.max__piste span {
+  font-family: var(--f-titre); font-size: clamp(3rem, 9vw, 8rem); line-height: 1; text-transform: uppercase; padding: 0 0.15em;
+  color: rgb(179 21 21 / 0.22);
+}
+.max__piste span:nth-of-type(3n) { color: rgb(179 21 21 / 0.4); }
+.max__piste i { align-self: center; font-style: normal; font-size: clamp(1.5rem, 4vw, 4rem); color: var(--rouge); padding: 0 0.3em; }
+.max__bande:nth-of-type(even) { transform: rotate(1.6deg) scale(1.04); }
+
+/* Boutons flottants */
+.max__nav, .max__fx {
+  position: fixed; z-index: 60; font-family: var(--f-texte); font-size: var(--t-mini); color: var(--blanc); cursor: pointer;
+  background: rgb(24 4 44 / 0.9); border: 1px solid rgb(255 255 255 / 0.3); backdrop-filter: blur(8px); transition: background 0.25s, transform 0.25s;
+}
+.max__nav { right: 1rem; bottom: 1rem; display: flex; gap: 0.5rem; align-items: center; padding: 0.65rem 1.05rem; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.08em; }
+.max__nav span:first-child { font-size: 1.3em; animation: max-tourne 6s linear infinite; display: inline-block; }
+.max__fx { left: 1rem; bottom: 1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-family: var(--f-titre); }
+.max__fx[aria-pressed="false"] { opacity: 0.6; text-decoration: line-through; }
+.max__nav:hover, .max__fx:hover, .max__nav:focus-visible, .max__fx:focus-visible { background: var(--prune); transform: scale(1.06); }
+@keyframes max-tourne { to { transform: rotate(360deg); } }
+.guide__pastille { bottom: 4.2rem; }
+
+/* Anneau 3D */
+.max__anneau {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity 0.45s;
+  background: radial-gradient(ellipse at center, rgb(76 13 44 / 0.88), rgb(24 4 44 / 0.97) 70%); backdrop-filter: blur(6px); color: var(--blanc);
+}
+.max__anneau.est-ouvert { opacity: 1; }
+.max__scene { perspective: 1500px; width: 100%; height: min(60vh, 28rem); display: grid; place-items: center; touch-action: pan-y; cursor: grab; }
+.max__ring { --rayon: clamp(14rem, 34vw, 24rem); position: relative; width: clamp(9rem, 20vw, 14rem); height: 100%; transform-style: preserve-3d; }
+.max__ring a {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; text-decoration: none; color: var(--blanc);
+  border: 1px solid rgb(179 21 21 / 0.7); border-radius: 10px; background: linear-gradient(160deg, rgb(111 14 14 / 0.75), rgb(24 4 44 / 0.85));
+  transform: rotateY(calc(var(--i) * 40deg)) translateZ(var(--rayon)); backface-visibility: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s; filter: brightness(0.6);
+}
+.max__ring a b { font-family: var(--f-titre); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; color: transparent; -webkit-text-stroke: 1px rgb(228 228 228 / 0.5); }
+.max__ring a span { font-family: var(--f-titre); font-size: clamp(1.1rem, 2.4vw, 1.7rem); }
+.max__ring a.est-actif { filter: none; border-color: var(--rouge); box-shadow: 0 0 40px rgb(179 21 21 / 0.5); }
+.max__nom { margin: 0.5rem 0 0; font-family: var(--f-titre); font-size: clamp(1.8rem, 5vw, 3.4rem); text-align: center; }
+.max__aide { margin: 0.4rem 1rem 0; font-family: var(--f-texte); font-size: var(--t-mini); color: rgb(228 228 228 / 0.7); text-align: center; }
+.max__fleches { display: flex; gap: 0.8rem; margin-top: 1rem; }
+.max__fleches button, .max__ferme { font: inherit; font-size: 1.2rem; color: var(--blanc); background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.3); border-radius: 99px; width: 3rem; height: 3rem; cursor: pointer; }
+.max__fleches button:hover, .max__ferme:hover, .max__fleches button:focus-visible, .max__ferme:focus-visible { background: var(--rouge); }
+.max__ferme { position: absolute; top: 1rem; right: 1rem; }
+body.max--ouvert { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .max__fx { bottom: 4.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .max__toile, .max__bande { display: none; } .max__nav span:first-child { animation: none; } }

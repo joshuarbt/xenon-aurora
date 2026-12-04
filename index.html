@@ -76,9 +76,8 @@
     <nav class="entete__nav" data-i18n-aria="nav.aria" aria-label="Navigation principale">
       <ul>
         <li><a href="#objectif" data-i18n="nav.objectif">Objectif</a></li>
-        <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
-        <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-        <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
+        <li><a href="chronologie" data-i18n="nav.histoire">L’histoire</a></li>
+        <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
         <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
       </ul>
     </nav>
@@ -94,9 +93,8 @@
     <nav data-i18n-aria="menu.aria" aria-label="Menu">
       <ul>
         <li><a href="#objectif" data-i18n="nav.objectif">Objectif</a></li>
-        <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
-        <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-        <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
+        <li><a href="chronologie" data-i18n="nav.histoire">L’histoire</a></li>
+        <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
         <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
       </ul>
     </nav>
@@ -142,11 +140,11 @@
       <h2 class="apropos__titre" id="titre-apropos" data-i18n="apropos.titre">À propos de Xenon</h2>
       <p class="apropos__chapo" data-i18n="apropos.chapo"></p>
       <ul class="apropos__piliers" role="list">
-        <li><h3 data-i18n="apropos.p1t">Relayer</h3><p data-i18n="apropos.p1"></p><a class="lien-fleche" href="chronologie" data-i18n="apropos.p1l">La chronologie</a></li>
-        <li><h3 data-i18n="apropos.p2t">Vérifier</h3><p data-i18n="apropos.p2"></p><a class="lien-fleche" href="actualites" data-i18n="apropos.p2l">Les actualités</a></li>
-        <li><h3 data-i18n="apropos.p3t">Expliquer</h3><p data-i18n="apropos.p3"></p><a class="lien-fleche" href="pedagogie" data-i18n="apropos.p3l">Vrai ou faux ?</a></li>
+        <li><h3 data-i18n="apropos.p1t">Relayer</h3><p data-i18n="apropos.p1"></p></li>
+        <li><h3 data-i18n="apropos.p2t">Vérifier</h3><p data-i18n="apropos.p2"></p></li>
+        <li><h3 data-i18n="apropos.p3t">Expliquer</h3><p data-i18n="apropos.p3"></p></li>
       </ul>
-      <p class="apropos__identite" data-i18n="apropos.identite"></p>
+      <a class="suite__lien suite__lien--accueil" href="chronologie"><span class="suite__libelle" data-i18n="suite.commencer">Commencer l’histoire</span><span class="suite__titre" data-i18n="nav.chronologie">Chronologie</span><span class="suite__fleche" aria-hidden="true">→</span></a>
     </section>
 
   </main>
@@ -163,22 +161,18 @@
           <li><a href="#accueil" data-i18n="nav.accueil">Accueil</a></li>
           <li><a href="#objectif" data-i18n="nav.objectif">Objectif</a></li>
           <li><a href="#apropos" data-i18n="nav.apropos">À propos</a></li>
-          <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
-          <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-          <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
           <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
         </ul>
       </nav>
-      <nav class="pied__col" data-i18n-aria="pied.direct" aria-label="En direct">
-        <h2 data-i18n="pied.direct">En direct</h2>
-        <ul>
-          <li><a href="actualites#alerte" data-i18n="nav.alerte">Dernière alerte</a></li>
-          <li><a href="actualites#journal" data-i18n="nav.journal">Journal de bord</a></li>
+      <nav class="pied__col" data-i18n-aria="nav.histoire" aria-label="L’histoire">
+        <h2 data-i18n="nav.histoire">L’histoire</h2>
+        <ol class="pied__etapes">
+          <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
+          <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
           <li><a href="eva" data-i18n="nav.eva">Suivi de l’EVA</a></li>
           <li><a href="decouverte" data-i18n="nav.decouverte">La découverte</a></li>
-          <li><a href="decouverte#signal" data-i18n="nav.signal">Le signal</a></li>
-          <li><a href="pedagogie#verification" data-i18n="nav.verif">Vrai ou faux ?</a></li>
-        </ul>
+          <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
+        </ol>
       </nav>
       <div class="pied__col">
         <h2 data-i18n="pied.langue">Langue</h2>
@@ -208,6 +202,6 @@
   <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/degrade.js" defer></script>
-  <script src="js/direct.js" defer></script>
+  <script src="js/effets.js" defer></script>
 </body>
 </html>

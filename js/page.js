@@ -127,6 +127,8 @@
 
   appliquer(langue, false);
   // Titre principal décodé à l'arrivée
-  document.querySelectorAll("main .decode").forEach((el) => decoder(el, el.textContent));
+  // (sauf le titre de page quand effets.js le révèle lettre par lettre avec GSAP)
+  const parGsap = !reduit && window.gsap && window.SplitText;
+  document.querySelectorAll("main .decode").forEach((el) => { if (!(parGsap && el.classList.contains("page__titre"))) decoder(el, el.textContent); });
   majEntete();
 })();

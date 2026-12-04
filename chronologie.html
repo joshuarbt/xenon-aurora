@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/chronologie.css">
   <!-- Mode dégradé (tempête solaire) : actif par défaut, posé avant l'affichage pour éviter un flash -->
-  <script>(function(){var r=document.documentElement,m=null;try{m=new URLSearchParams(location.search).get("com")||localStorage.getItem("xenon-com");}catch(e){}if(m!=="normal")r.classList.add("degrade");})();</script>
+  <script>(function(){var r=document.documentElement,m=null;try{m=new URLSearchParams(location.search).get("com")||localStorage.getItem("xenon-com");}catch(e){}if(m!=="normal")r.classList.add("degrade");try{if(sessionStorage.getItem("xenon-transition")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("arrivee");}catch(e){}})();</script>
 </head>
 <!-- Page générée par outils/assembler.py à partir de pages/chronologie.html : modifier la source, pas ce fichier. -->
 <body class="page-interieure page-chronologie" id="haut" data-titre-cle="chrono.meta">
@@ -46,7 +46,6 @@
       <span class="tache tache--1" style="--x:678px;--y:-279px"></span>
       <span class="tache tache--2" style="--x:-520px;--y:420px"></span>
     </div>
-    <picture class="horizon"><source srcset="assets/images/planete.avif" type="image/avif"><img src="assets/images/planete.png" alt="" width="944" height="866" decoding="async"></picture>
   </div>
 
   <header class="entete">
@@ -56,9 +55,8 @@
     <nav class="entete__nav" data-i18n-aria="nav.aria" aria-label="Navigation principale">
       <ul>
         <li><a href="./#objectif" data-i18n="nav.objectif">Objectif</a></li>
-        <li><a href="chronologie" aria-current="page" data-i18n="nav.chronologie">Chronologie</a></li>
-        <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-        <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
+        <li><a href="chronologie" aria-current="page" data-i18n="nav.histoire">L’histoire</a></li>
+        <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
         <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
       </ul>
     </nav>
@@ -74,9 +72,8 @@
     <nav data-i18n-aria="menu.aria" aria-label="Menu">
       <ul>
         <li><a href="./#objectif" data-i18n="nav.objectif">Objectif</a></li>
-        <li><a href="chronologie" aria-current="page" data-i18n="nav.chronologie">Chronologie</a></li>
-        <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-        <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
+        <li><a href="chronologie" aria-current="page" data-i18n="nav.histoire">L’histoire</a></li>
+        <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
         <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
       </ul>
     </nav>
@@ -86,6 +83,7 @@
   </div>
 
 <main id="contenu" class="page">
+  <nav class="parcours" data-i18n-aria="nav.histoire" aria-label="L’histoire" style="--avance:0.200"><ol><li><a href="chronologie" aria-current="step"><span class="parcours__num">01</span><span class="parcours__nom" data-i18n="nav.chronologie">Chronologie</span></a></li><li><a href="actualites"><span class="parcours__num">02</span><span class="parcours__nom" data-i18n="nav.actualites">Actualités</span></a></li><li><a href="eva"><span class="parcours__num">03</span><span class="parcours__nom" data-i18n="nav.eva">Suivi de l’EVA</span></a></li><li><a href="decouverte"><span class="parcours__num">04</span><span class="parcours__nom" data-i18n="nav.decouverte">La découverte</span></a></li><li><a href="pedagogie"><span class="parcours__num">05</span><span class="parcours__nom" data-i18n="nav.verif">Vrai ou faux ?</span></a></li></ol></nav>
   <header class="page__tete">
     <p class="page__surtitre" data-i18n="chrono.surtitre">Transmissions de l’Odyssey IV</p>
     <h1 class="page__titre decode" data-i18n="chrono.titre">Chronologie</h1>
@@ -99,6 +97,13 @@
     <ol class="frise"></ol>
     <p class="note" data-i18n="chrono.note">Heures du Centre de Contrôle Aurora. La frise s’enrichit à chaque nouvelle transmission.</p>
   </section>
+  <nav class="suite" data-i18n-aria="suite.aria" aria-label="Étape suivante">
+    <a class="suite__lien" href="actualites">
+      <span class="suite__libelle"><span data-i18n="suite.label">Étape suivante</span> · 02/05</span>
+      <span class="suite__titre" data-i18n="nav.actualites">Actualités</span>
+      <span class="suite__fleche" aria-hidden="true">→</span>
+    </a>
+  </nav>
 </main>
 
   <footer class="pied">
@@ -113,22 +118,18 @@
           <li><a href="./" data-i18n="nav.accueil">Accueil</a></li>
           <li><a href="./#objectif" data-i18n="nav.objectif">Objectif</a></li>
           <li><a href="./#apropos" data-i18n="nav.apropos">À propos</a></li>
-          <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
-          <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
-          <li><a href="pedagogie" data-i18n="nav.pedagogie">Pédagogie</a></li>
           <li><a href="rejoignez-nous" data-i18n="nav.rejoindre">Rejoignez-nous</a></li>
         </ul>
       </nav>
-      <nav class="pied__col" data-i18n-aria="pied.direct" aria-label="En direct">
-        <h2 data-i18n="pied.direct">En direct</h2>
-        <ul>
-          <li><a href="actualites#alerte" data-i18n="nav.alerte">Dernière alerte</a></li>
-          <li><a href="actualites#journal" data-i18n="nav.journal">Journal de bord</a></li>
+      <nav class="pied__col" data-i18n-aria="nav.histoire" aria-label="L’histoire">
+        <h2 data-i18n="nav.histoire">L’histoire</h2>
+        <ol class="pied__etapes">
+          <li><a href="chronologie" data-i18n="nav.chronologie">Chronologie</a></li>
+          <li><a href="actualites" data-i18n="nav.actualites">Actualités</a></li>
           <li><a href="eva" data-i18n="nav.eva">Suivi de l’EVA</a></li>
           <li><a href="decouverte" data-i18n="nav.decouverte">La découverte</a></li>
-          <li><a href="decouverte#signal" data-i18n="nav.signal">Le signal</a></li>
-          <li><a href="pedagogie#verification" data-i18n="nav.verif">Vrai ou faux ?</a></li>
-        </ul>
+          <li><a href="pedagogie" data-i18n="nav.verif">Vrai ou faux ?</a></li>
+        </ol>
       </nav>
       <div class="pied__col">
         <h2 data-i18n="pied.langue">Langue</h2>
@@ -151,12 +152,16 @@
     <svg class="pied__filigrane" viewBox="0 0 1575 1015" fill="currentColor" aria-hidden="true"><use href="#logo-xenon"/></svg>
   </footer>
 
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/textes/chronologie.js" defer></script>
   <script src="js/page.js" defer></script>
+  <script src="js/direct.js" defer></script>
   <script src="js/chronologie.js" defer></script>
 
   <script src="js/degrade.js" defer></script>
-  <script src="js/direct.js" defer></script>
+  <script src="js/effets.js" defer></script>
 </body>
 </html>

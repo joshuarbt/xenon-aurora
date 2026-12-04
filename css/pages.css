@@ -122,30 +122,23 @@
   .carte-lien .fleche, .lien-fleche::after { transition: none; }
 }
 
-/* ---------- La planète, fil rouge du récit sur chaque page ----------
-   Même rendu que l'accueil (Kepler-452c), placé selon l'étape de l'histoire :
-   on s'en approche (Chronologie, Actualités), on s'y pose (EVA, Découverte),
-   elle reste à l'horizon (Pédagogie, Rejoignez-nous). Toujours en fond, jamais sous le texte principal. */
-.horizon {
-  position: absolute; display: block; pointer-events: none;
-  width: var(--h-taille, 46vmax); aspect-ratio: 944 / 866;
-  right: var(--h-droite, -14vmax); top: var(--h-haut, 14vh); left: var(--h-gauche, auto); bottom: var(--h-bas, auto);
-  opacity: var(--h-opacite, 0.8);
-}
-.horizon img { width: 100%; height: 100%; display: block; animation: horizon-tour 240s linear infinite; }
-@keyframes horizon-tour { to { transform: rotate(-360deg); } }
 
-/* Approche : la planète grossit d'une page à l'autre */
-.page-chronologie { --h-taille: 34vmax; --h-droite: -8vmax; --h-haut: 24vh; --h-opacite: 0.75; }
-.page-actualites  { --h-taille: 52vmax; --h-droite: -20vmax; --h-haut: 12vh; --h-opacite: 0.7; }
-/* Arrivée : on est à la surface, seul l'horizon reste visible en bas */
-.page-eva, .page-decouverte { --h-taille: 150vmax; --h-droite: auto; --h-gauche: calc(50% - 75vmax); --h-haut: auto; --h-bas: -114vmax; --h-opacite: 0.85; }
-/* Après : la planète reste à l'horizon, en retrait */
-.page-pedagogie, .page-rejoignez-nous { --h-taille: 40vmax; --h-droite: auto; --h-gauche: -20vmax; --h-haut: auto; --h-bas: -12vmax; --h-opacite: 0.55; }
-
-@media (max-width: 860px) {
-  .horizon { --h-opacite: 0.5; }
-  .page-eva .horizon, .page-decouverte .horizon { --h-opacite: 0.7; }
+/* ---------- Parcours : l'histoire en 5 étapes, en haut de chaque page ---------- */
+.parcours { position: relative; margin-bottom: var(--e-4); max-width: 40rem; }
+.parcours li:has([aria-current]) { flex: 2.6; }
+.parcours ol { list-style: none; margin: 0; padding: 0 0 0.9em; display: flex; align-items: center; gap: 0; }
+.parcours li { flex: 1; }
+.parcours li:last-child { flex: 0 0 auto; }
+.parcours a {
+  display: inline-flex; align-items: center; gap: 0.6em; min-height: 32px; padding-right: 0.8em;
+  font-family: var(--f-titre); font-size: var(--t-mini); letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgb(228 228 228 / 0.5); text-decoration: none; font-variant-numeric: tabular-nums; transition: color 0.3s ease;
 }
-.degrade .horizon img { filter: drop-shadow(3px 0 0 rgb(255 0 60 / 0.35)) drop-shadow(-3px 0 0 rgb(0 200 255 / 0.25)); }
-@media (prefers-reduced-motion: reduce) { .horizon img { animation: none; } }
+.parcours a:hover, .parcours a:focus-visible, .parcours a[aria-current] { color: var(--blanc); }
+.parcours__nom { display: none; white-space: nowrap; }
+.parcours a[aria-current] .parcours__nom { display: inline; }
+.parcours::before, .parcours::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; }
+.parcours::before { width: 100%; background: rgb(255 255 255 / 0.18); }
+.parcours::after { width: 100%; background: var(--blanc); transform-origin: left; transform: scaleX(var(--avance, 0)); transition: transform 1.4s var(--ease-sortie) 0.3s; }
+.js-effets .parcours:not(.est-visible)::after { transform: scaleX(0); }
+@media (max-width: 520px) { .parcours a[aria-current] .parcours__nom { display: none; } }

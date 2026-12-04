@@ -1,0 +1,52 @@
+/* Xenon — immersion : relief 3D des fiches, sommaire guidé, repère de lecture. */
+.relief { will-change: transform; position: relative; }
+.relief::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / 0.1), transparent 55%);
+}
+.relief:hover::after { opacity: 1; }
+
+/* Repère sur le paragraphe en cours de lecture */
+.section p { position: relative; }
+.section p.lu-ici::before {
+  content: ""; position: absolute; left: -1.1rem; top: 0.2em; bottom: 0.2em; width: 2px; background: var(--rouge);
+  border-radius: 2px; animation: guide-repere 0.4s ease-out;
+}
+@keyframes guide-repere { from { transform: scaleY(0); } }
+
+/* Sommaire « Dans cette page » (grand écran) */
+.guide {
+  position: fixed; left: max(1rem, calc(var(--u) * 24)); top: 50%; z-index: 40; width: min(13.5rem, 15vw);
+  transform: translate(-0.8rem, -50%); opacity: 0; pointer-events: none; transition: opacity 0.4s, transform 0.4s;
+  font-family: var(--f-texte); font-size: var(--t-mini); display: none;
+}
+.guide.est-visible { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.guide__nom { margin: 0 0 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgb(228 228 228 / 0.7); }
+.guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.guide a {
+  position: relative; display: grid; grid-template-columns: 1.8rem 1fr; column-gap: 0.4rem; padding: 0.45rem 0.6rem;
+  color: rgb(228 228 228 / 0.72); text-decoration: none; border-radius: 4px; background: rgb(24 4 44 / 0.72);
+  backdrop-filter: blur(6px); transition: color 0.25s, background 0.25s;
+}
+.guide a:hover, .guide a:focus-visible { color: var(--blanc); background: rgb(24 4 44 / 0.95); }
+.guide a.est-ici { color: var(--blanc); background: rgb(76 13 44 / 0.9); }
+.guide__num { font-family: var(--f-titre); }
+.guide__min { grid-column: 2; font-size: 0.85em; opacity: 0.75; }
+.guide__barre { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--rouge); transform: scaleX(var(--av, 0)); transform-origin: left; }
+.guide a.est-lu .guide__num::after { content: " ✓"; font-size: 0.8em; }
+@media (min-width: 1500px) { .guide { display: block; } }
+
+/* Pastille « Partie 2/6 » (petit écran) */
+.guide__pastille {
+  position: fixed; left: 50%; bottom: 0.9rem; z-index: 40; max-width: min(92vw, 30rem); transform: translate(-50%, 140%);
+  padding: 0.5rem 0.9rem; border-radius: 99px; background: rgb(24 4 44 / 0.92); border: 1px solid rgb(255 255 255 / 0.2);
+  font-family: var(--f-texte); font-size: var(--t-mini); color: var(--blanc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: transform 0.4s; pointer-events: none;
+}
+.guide__pastille.est-visible { transform: translate(-50%, 0); }
+@media (min-width: 1500px) { .guide__pastille { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .guide, .guide__pastille, .relief::after { transition: none; }
+  .section p.lu-ici::before { animation: none; }
+}

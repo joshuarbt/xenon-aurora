@@ -11,7 +11,7 @@
   "use strict";
   const R = document.documentElement;
   const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduit) return;
+  if (reduit || document.querySelector("main.page.sans-effets")) return; /* page sobre (centre de crise) : aucun effet */
   const { gsap } = window;
   const P = window.XenonPage;
   const lire = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };

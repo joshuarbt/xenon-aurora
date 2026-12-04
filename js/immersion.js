@@ -8,7 +8,7 @@
   "use strict";
   const page = document.querySelector("main.page");
   if (!page) return;
-  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches || page.classList.contains("sans-effets");
   const P = window.XenonPage;
   const FIN = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
